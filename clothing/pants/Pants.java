@@ -5,8 +5,6 @@ import clothing.general.Color;
 import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
-import clothing.outerwear.Outerwear;
-import clothing.outerwear.OuterwearType;
 
 public class Pants extends Clothing{
     

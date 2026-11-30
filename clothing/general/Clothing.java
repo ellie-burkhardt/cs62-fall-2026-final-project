@@ -1,8 +1,5 @@
 package clothing.general;
 
-import clothing.pants.Pants;
-import clothing.pants.PantsType;
-
 public abstract class Clothing {
     
     // Instance variables 

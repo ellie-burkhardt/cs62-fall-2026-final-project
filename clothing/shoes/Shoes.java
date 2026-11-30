@@ -5,8 +5,6 @@ import clothing.general.Color;
 import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
-import clothing.pants.Pants;
-import clothing.pants.PantsType;
 
 public class Shoes extends Clothing{
     // Instance variables 

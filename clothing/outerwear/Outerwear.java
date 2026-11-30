@@ -1,13 +1,10 @@
 package clothing.outerwear;
 
 import clothing.general.Clothing;
-import clothing.general.ClothingType;
 import clothing.general.Color;
 import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
-import clothing.pants.Pants;
-import clothing.pants.PantsType;
 
 public class Outerwear extends Clothing{
     
