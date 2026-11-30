@@ -52,6 +52,20 @@ public abstract class Clothing {
         return vibe;
     }
 
+    public void setFabric(Fabric fabric) {
+        this.fabric = fabric;
+    }
 
+    public void setWeight(Weight weight) {
+        this.weight = weight;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public void setVibe(Vibe vibe) {
+        this.vibe = vibe;
+    }
 
 }

@@ -1,4 +1,6 @@
 package wardrobe_recs;
+import clothing.general.Clothing;
+import clothing.general.ClothingType;
 import clothing.general.Color;
 import clothing.general.Fabric;
 import clothing.general.Vibe;
@@ -61,6 +63,56 @@ public class MainRecommender {
 
     }
 
+    public static Clothing enumProtocol(ClothingType type) {
+
+        Clothing clothing;
+
+        // Determine the specific clothing subtype
+        switch (type) {
+
+            case OUTERWEAR -> {
+                OuterwearType newType = pickEnum(newScan, OuterwearType.class, "Pick an outerwear type:");
+                clothing = new Outerwear(newType, null, null, null, null);
+            }
+
+            case PANTS -> {
+                PantsType newType = pickEnum(newScan, PantsType.class, "Pick a pants type:");
+                clothing = new Pants(newType, null, null, null, null);
+            }
+
+            case SHIRT -> {
+                ShirtType newType = pickEnum(newScan, ShirtType.class, "Pick a shirt type:");
+                clothing = new Shirt(newType, null, null, null, null);
+            }
+
+            case SHOES -> {
+                ShoeType newType = pickEnum(newScan, ShoeType.class, "Pick a shoe type:");
+                clothing = new Shoes(newType, null, null, null, null);
+            }
+
+            case SOCKS -> {
+                SocksType newType = pickEnum(newScan, SocksType.class, "Pick a sock type:");
+                clothing = new Socks(newType, null, null, null, null);
+            }
+
+            default -> throw new IllegalArgumentException("Unknown clothing type: " + type);
+        }
+
+        // Collect the shared attributes
+        Fabric fabric = pickEnum(newScan, Fabric.class, "Pick a fabric:");
+        Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
+        Color color = pickEnum(newScan, Color.class, "Pick a color:");
+        Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
+
+        // Return the completed object
+        clothing.setFabric(fabric);
+        clothing.setWeight(weight);
+        clothing.setColor(color);
+        clothing.setVibe(vibe);
+
+        return clothing;
+    }
+
     /**
      * Function to pick an action in the recommender and execute the action
      * 
@@ -71,7 +123,8 @@ public class MainRecommender {
         
         boolean start = true;
 
-        if (start){
+        while (start){
+            
             System.out.println("Pick Between: \n 0: Exit \n 1: Add Outerwear \n 2: Add Pants\n 3: Add Shirts \n 4: Add Shoes \n 5: Add Socks \n 6: Show Wardrobe \n 7: Make Outfit Recommendation");
             
             try {
@@ -86,52 +139,37 @@ public class MainRecommender {
 
                 case 0 -> {
                     start = false;
+                    break;
                 }
 
                 case 1 -> {
-                    OuterwearType type = pickEnum(newScan, OuterwearType.class, "Pick a type:");
-                    Fabric fabric = pickEnum(newScan, Fabric.class, "Pick a fabric:");
-                    Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
-                    Color color = pickEnum(newScan, Color.class, "Pick a color:");
-                    Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    wardrobe.addClothing(new Outerwear(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(enumProtocol(ClothingType.OUTERWEAR));
+                    break;
                 }
 
                 case 2 -> {
-                    PantsType type = pickEnum(newScan, PantsType.class, "Pick a type:");
-                    Fabric fabric = pickEnum(newScan, Fabric.class, "Pick a fabric:");
-                    Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
-                    Color color = pickEnum(newScan, Color.class, "Pick a color:");
-                    Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    wardrobe.addClothing(new Pants(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(enumProtocol(ClothingType.PANTS));
+                    break;
                 }
+
                 case 3 -> {
-                    ShirtType type = pickEnum(newScan, ShirtType.class, "Pick a type:");
-                    Fabric fabric = pickEnum(newScan, Fabric.class, "Pick a fabric:");
-                    Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
-                    Color color = pickEnum(newScan, Color.class, "Pick a color:");
-                    Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    wardrobe.addClothing(new Shirt(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(enumProtocol(ClothingType.SHIRT));
+                    break;
                 }
+
                 case 4 -> {
-                    ShoeType type = pickEnum(newScan, ShoeType.class, "Pick a type:");
-                    Fabric fabric = pickEnum(newScan, Fabric.class, "Pick a fabric:");
-                    Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
-                    Color color = pickEnum(newScan, Color.class, "Pick a color:");
-                    Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    wardrobe.addClothing(new Shoes(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(enumProtocol(ClothingType.SHOES));
+                    break;
                 }
+
                 case 5 -> {
-                    SocksType type = pickEnum(newScan, SocksType.class, "Pick a type:");
-                    Fabric fabric = pickEnum(newScan, Fabric.class, "Pick a fabric:");
-                    Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
-                    Color color = pickEnum(newScan, Color.class, "Pick a color:");
-                    Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    wardrobe.addClothing(new Socks(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(enumProtocol(ClothingType.SOCKS));
+                    break;
                 }
 
                 case 6 -> {
                     wardrobe.toString(); 
+                    break;
                 }
 
                 case 7 -> {
@@ -160,6 +198,8 @@ public class MainRecommender {
                     WeatherLoader wl = new WeatherLoader("defualt path");
 
                     recommender.makeRecommendation(date, wl, v, wardrobe);
+
+                    break;
                 }
 
                 default -> {
