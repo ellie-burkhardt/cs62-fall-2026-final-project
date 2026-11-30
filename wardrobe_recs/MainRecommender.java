@@ -1,4 +1,4 @@
-package Wardrobe_Recommendations;
+package wardrobe_recs;
 import clothing.general.Color;
 import clothing.general.Fabric;
 import clothing.general.Vibe;
@@ -19,61 +19,73 @@ import java.time.LocalDate;
 
 
 public class MainRecommender {
-
     
+    private static Wardrobe wardrobe = new Wardrobe();
+    private static Scanner newScan = new Scanner(System.in);
+    private static Recommender recommender = new Recommender();
 
      /**
      * Helper function for adding types using enumeration classes
-     * @param <T>
+     * 
+     * @param <E>
      * @param scan
      * @param enumClass
      * @param prompt
      * @return
      */
-    private static <T extends Enum<T>> T pickEnum(Scanner scan, Class<T> enumClass, String prompt) {
-        T[] options = enumClass.getEnumConstants(); // from the Class documentation
+    private static <E extends Enum<E>> E pickEnum(Scanner scan, Class<E> enumClass, String prompt) {
+
+        E[] options = enumClass.getEnumConstants(); // from the Class documentation
+
+        // Prints out the options for a particular clothing type
         while (true) {
+
             System.out.println(prompt);
+
             for (int k = 0; k < options.length; k++) {
                 System.out.println((k + 1) + ": " + options[k]);
             }
+
+            System.out.println("------------------------------------------------------------");
+            System.out.print("Enter a number: ");
             int choice = scan.nextInt();
+            System.out.println("------------------------------------------------------------");
+
             if (choice >= 1 && choice <= options.length) {
                 return options[choice - 1];
             }
+
             System.out.println("Invalid choice, try again.");
+
         }
+
     }
 
-
-    public static void main(String[] args){
-        Wardrobe newWardrobe = new Wardrobe();
-        Scanner newScan = new Scanner(System.in);
-        Boolean bool1 = true;
-        Recommender recommender = new Recommender();
+    /**
+     * Function to pick an action in the recommender and execute the action
+     * 
+     * @param num
+     * @param start
+     */
+    public static void pick(){
         
-        // System.out.println("Choose from: \n 1: Manual Addition \n 2: Import from text file, write each item as");
-        // int x = newScan.nextInt();
-        // if (x == 2) {
-        //     bool1 = false;
-        // }
-        
-        // // importing from a md file
+        boolean start = true;
 
-
-        // manual import
-        while (bool1) {
+        if (start){
             System.out.println("Pick Between: \n 0: Exit \n 1: Add Outerwear \n 2: Add Pants\n 3: Add Shirts \n 4: Add Shoes \n 5: Add Socks \n 6: Show Wardrobe \n 7: Make Outfit Recommendation");
             
             try {
                 
+                System.out.println("------------------------------------------------------------");
+                System.out.print("Enter a number: ");
                 int i = newScan.nextInt();
+                System.out.println("------------------------------------------------------------");
 
-
+            // Uses a switch to pick cases
             switch (i) {
 
                 case 0 -> {
-                    bool1 = false;
+                    start = false;
                 }
 
                 case 1 -> {
@@ -82,7 +94,7 @@ public class MainRecommender {
                     Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
                     Color color = pickEnum(newScan, Color.class, "Pick a color:");
                     Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    newWardrobe.addClothing(new Outerwear(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(new Outerwear(type, fabric, weight, color, vibe));
                 }
 
                 case 2 -> {
@@ -91,7 +103,7 @@ public class MainRecommender {
                     Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
                     Color color = pickEnum(newScan, Color.class, "Pick a color:");
                     Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    newWardrobe.addClothing(new Pants(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(new Pants(type, fabric, weight, color, vibe));
                 }
                 case 3 -> {
                     ShirtType type = pickEnum(newScan, ShirtType.class, "Pick a type:");
@@ -99,7 +111,7 @@ public class MainRecommender {
                     Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
                     Color color = pickEnum(newScan, Color.class, "Pick a color:");
                     Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    newWardrobe.addClothing(new Shirt(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(new Shirt(type, fabric, weight, color, vibe));
                 }
                 case 4 -> {
                     ShoeType type = pickEnum(newScan, ShoeType.class, "Pick a type:");
@@ -107,7 +119,7 @@ public class MainRecommender {
                     Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
                     Color color = pickEnum(newScan, Color.class, "Pick a color:");
                     Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    newWardrobe.addClothing(new Shoes(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(new Shoes(type, fabric, weight, color, vibe));
                 }
                 case 5 -> {
                     SocksType type = pickEnum(newScan, SocksType.class, "Pick a type:");
@@ -115,15 +127,14 @@ public class MainRecommender {
                     Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
                     Color color = pickEnum(newScan, Color.class, "Pick a color:");
                     Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
-                    newWardrobe.addClothing(new Socks(type, fabric, weight, color, vibe));
+                    wardrobe.addClothing(new Socks(type, fabric, weight, color, vibe));
                 }
 
                 case 6 -> {
-                    newWardrobe.toString(); 
+                    wardrobe.toString(); 
                 }
 
                 case 7 -> {
-
                     System.out.println("What is the date today? First Year:");
                     int year = newScan.nextInt();
                     System.out.println("Next the month (as an integer):");
@@ -148,9 +159,7 @@ public class MainRecommender {
 
                     WeatherLoader wl = new WeatherLoader("defualt path");
 
-                    recommender.makeRecommendation(date, wl, v, newWardrobe);
-
-                    
+                    recommender.makeRecommendation(date, wl, v, wardrobe);
                 }
 
                 default -> {
@@ -164,13 +173,25 @@ public class MainRecommender {
                 newScan.nextLine();   
 
             }
-
-                  
+        }
     }
 
+    public static void main(String[] args){
         
+        /* 
+            Draft: 
+
+            System.out.println("Choose from: \n 1: Manual Addition \n 2: Import from text file, write each item as");
+            int x = newScan.nextInt();
+
+            if (x == 2) {
+                bool1 = false;
+            }
+        
+        */
+
+        // Running for tests
+        pick();
+    }
 
 }
-}
-    
-

@@ -1,4 +1,4 @@
-package Wardrobe_Recommendations;
+package wardrobe_recs;
 
 import clothing.outerwear.*;
 import clothing.pants.*;

@@ -1,4 +1,4 @@
-package Wardrobe_Recommendations;
+package wardrobe_recs;
 
 import java.util.HashMap;
 import java.util.InputMismatchException;

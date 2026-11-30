@@ -1,11 +1,13 @@
-package Wardrobe_Recommendations.Tests;
+package wardrobe_recs.Tests;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.platform.commons.annotation.Testable;
-import Wardrobe_Recommendations.WeatherLoader;
+
+import wardrobe_recs.WeatherData;
+import wardrobe_recs.WeatherLoader;
+
 import java.time.LocalDate;
-import Wardrobe_Recommendations.WeatherData;
 
 public class WeatherLoaderTests {
 
