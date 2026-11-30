@@ -22,46 +22,29 @@ public class Recommender {
 
     public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, Wardrobe w){
 
-        List<WeatherData> Weather_Data =wl.loadFromFile("/Downloads/cs62/workspace/cs62-fall-2026-final-project/data/processed/claremont_weather_data.txt");
+        List<WeatherData> Weather_Data = wl.loadFromFile("/Downloads/cs62/workspace/cs62-fall-2026-final-project/data/processed/claremont_weather_data.txt");
 
         WeatherData wd = wl.getData(date);
 
         Outfit returnedOutfit;
 
+        // store each type of clothes in their own list
+        outerlist = w.getClothing("outerwear");
+        pantslist = w.getClothing("pants");
+        shirtlist = w.getClothing("shirt");
+        shoeslist = w.getClothing("shoes");
+        sockslist = w.getClothing("socks");
 
-        //store each type of clothes in their own list
-       outerlist = w.getClothing("outerwear");
-       pantslist = w.getClothing("pants");
-       shirtlist = w.getClothing("shirt");
-       shoeslist = w.getClothing("shoes");
-       sockslist = w.getClothing("socks");
-
+        ArrayList<ArrayList<Clothing>> bigList = new ArrayList<>(List.of(outerlist, pantslist, shirtlist, shoeslist, sockslist));
+        
         // remove all that aren't matching the vibe
-       for (Clothing c : outerlist) {
-        if (!(c.getVibe().equals(v))){
-            w.removeClothing(c);
+        for (ArrayList<Clothing> list : bigList){
+            for (Clothing c : list){
+                if (!(c.getVibe().equals(v))){
+                    w.removeClothing(c);
+                }
+            }
         }
-       }
-       for (Clothing c : pantslist) {
-        if (!(c.getVibe().equals(v))){
-            w.removeClothing(c);
-        }
-       }
-       for (Clothing c : shirtlist) {
-        if (!(c.getVibe().equals(v))){
-            w.removeClothing(c);
-        }
-       }
-       for (Clothing c : shoeslist) {
-        if (!(c.getVibe().equals(v))){
-            w.removeClothing(c);
-        }
-       }
-       for (Clothing c : sockslist) {
-        if (!(c.getVibe().equals(v))){
-            w.removeClothing(c);
-        }
-       }
 
 
         
