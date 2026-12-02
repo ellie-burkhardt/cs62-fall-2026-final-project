@@ -78,7 +78,7 @@ public class WeatherData {
     @Override 
     public String toString(){
         return "WeatherData{" +
-        "date=" + date +
+        "date =" + date +
         ", highF: " + highF +
         ", lowF: " + lowF +
         ", humidityPercent: " + humidityPercent +
@@ -89,5 +89,3 @@ public class WeatherData {
     }
 
 }
-
-
