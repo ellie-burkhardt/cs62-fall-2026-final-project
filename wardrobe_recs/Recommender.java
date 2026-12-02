@@ -4,7 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import clothing.general.Clothing;
+import clothing.general.Fabric;
 import clothing.general.Vibe;
+import clothing.general.Weight;
 import clothing.outerwear.*;
 import clothing.pants.*;
 import clothing.shirts.*;
@@ -47,12 +49,46 @@ public class Recommender {
         }
 
 
-        
+    }
 
+    public static Pants pickPants(WeatherData weather){
 
+        // TODO: Figure out how to iterate through the pants
+        // TODO: also, think about how to handle edge cases where there might not be a pant that matches all the specifications
 
+        // Placeholders so I dont have to look at the ugly red lines 
+        PantsType type;
+        Fabric fabric;
+        Weight weight;
 
+        // Pants weight against temperature and wind
+        if (weather.getLowF() <= 35 || weather.getWindMph() >= 20) {
+            weight = Weight.HEAVYWEIGHT;
+        } 
+        else if (weather.getLowF() <= 60) {weight = Weight.MIDWEIGHT; } 
+        else {weight = Weight.LIGHTWEIGHT;}
 
-        
+        // Determine pants type
+        if (weather.getHighF() >= 80) {type = PantsType.SHORTS;}
+        else if (weather.getLowF() <= 35) {type = PantsType.SWEATPANTS;} 
+        else if (weather.getHighF() <= 65) {type = PantsType.JEANS;} 
+        else {type = PantsType.KHAKIS;}
+
+        // Determine fabric
+        if (weather.getLowF() <= 35) {
+            fabric = Fabric.WOOL;
+        } 
+        else if (weather.isRainy() || weather.getHumidityPercent() >= 75) {
+            fabric = Fabric.POLYESTER;
+        } 
+        else if (weather.getHighF() >= 80) {
+            fabric = Fabric.LINEN;
+        } 
+        else {
+            fabric = Fabric.COTTON;
+        }
+
+        // another placeholder
+        return null;
     }
 }
