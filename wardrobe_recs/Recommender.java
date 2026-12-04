@@ -66,7 +66,8 @@ public class Recommender {
         }
 
         // Create and return the outfit
-        Outfit returnedOutfit = new Outfit(outerwear, pants, shirt, shoes, socks);
+        Outfit returnedOutfit = new Outfit(outerwear, pants, shirt, shoes, socks, wd);
+
 
         return returnedOutfit;
 

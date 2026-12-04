@@ -19,6 +19,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.time.LocalDate;
 import clothing.general.ActivityLevel;
+import java.util.ArrayList;
 
 
 public class MainRecommender {
@@ -26,6 +27,7 @@ public class MainRecommender {
     private static Wardrobe wardrobe = new Wardrobe();
     private static Scanner newScan = new Scanner(System.in);
     private static Recommender recommender = new Recommender();
+    private static SavedOutfits savedOutfits = new SavedOutfits();
 
      /**
      * Helper function for adding types using enumeration classes
@@ -129,7 +131,7 @@ public class MainRecommender {
 
         while (start){
             
-            System.out.println("Pick Between: \n 0: Exit \n 1: Add Outerwear \n 2: Add Pants\n 3: Add Shirts \n 4: Add Shoes \n 5: Add Socks \n 6: Show Wardrobe \n 7: Make Outfit Recommendation");
+            System.out.println("Pick Between: \n 0: Exit \n 1: Add Outerwear \n 2: Add Pants\n 3: Add Shirts \n 4: Add Shoes \n 5: Add Socks \n 6: Show Wardrobe \n 7: Make Outfit Recommendation \n 8: Show Saved Outfits");
             
             try {
                 
@@ -199,7 +201,7 @@ public class MainRecommender {
                         default -> v = Vibe.CASUAL; // arbitrary default
                     }
 
-                    System.out.println("How active will you be today?: \n 1: Low \n 2: Mediu   \n 3: High");
+                    System.out.println("How active will you be today?: \n 1: Low \n 2: Medium \n 3: High");
                     int activity = newScan.nextInt();
                     ActivityLevel a;
 
@@ -213,13 +215,28 @@ public class MainRecommender {
 
                     WeatherLoader wl = new WeatherLoader("defualt path");
 
-                    recommender.makeRecommendation(date, wl, v, a, wardrobe);
+                    Outfit recommended = recommender.makeRecommendation(date, wl, v, a, wardrobe);
+                    System.out.println("Your recommended outfit!: \n Outerwear:" + recommended.getOuter() + "\n Shirt:" + recommended.getShirt() + "\n Pants:" + recommended.getPants() + "\n Socks:" + recommended.getSocks() + "\n Shoes:" + recommended.getShoes());
+                    System.out.println("Would you like to save this outfit? \n 1: Yes \n 2: No");
+
+                    int saved = newScan.nextInt();
+
+                    if (saved == 1) {
+                        savedOutfits.add(recommended);
+                    }
 
                     break;
                 }
 
+                case 8 -> {
+                   System.out.println(savedOutfits.toString());
+                   break;
+
+                }
+
                 default -> {
                     System.out.println("Invalid Choice! Try again.");
+                    break;
                 }
 
             }
