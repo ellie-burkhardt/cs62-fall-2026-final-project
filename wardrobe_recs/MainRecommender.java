@@ -174,7 +174,12 @@ public class MainRecommender {
                 }
 
                 case 6 -> {
-                    wardrobe.toString(); 
+                    if (wardrobe.isEmpty()) {
+                        System.out.println("Wardrobe Empty!! Add clothes to recieve recommendations!");
+                    }
+                    else {
+                        wardrobe.toString(); 
+                    }
                     break;
                 }
 
@@ -225,11 +230,18 @@ public class MainRecommender {
                         savedOutfits.add(recommended);
                     }
 
+                    System.out.println("Successfully saved!");
                     break;
                 }
 
                 case 8 -> {
-                   System.out.println(savedOutfits.toString());
+                    if (savedOutfits.isEmpty()) {
+                        System.out.println("No saved outfits! Ask for a recommendation and a date to get outfits to save!");
+                    } 
+                    else {
+                        System.out.println(savedOutfits.toString());
+                    }
+        
                    break;
 
                 }

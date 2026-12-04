@@ -14,9 +14,25 @@ public class SavedOutfits {
         saved = new ArrayList<Outfit>();
     }
 
-    // Add an outfit to saved
+    /**
+     * Adds an outfit to saved
+     * @param Outfit O
+     */
     public void add(Outfit O) {
         saved.add(O);
+    }
+    
+    /**
+     * 
+     * @return whether our list of saved outfits is empty
+     */
+    public boolean isEmpty() {
+        if (saved.isEmpty()) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 
     /**    
