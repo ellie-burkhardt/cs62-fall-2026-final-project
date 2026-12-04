@@ -18,6 +18,7 @@ import clothing.socks.SocksType;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.time.LocalDate;
+import clothing.general.ActivityLevel;
 
 
 public class MainRecommender {
@@ -72,28 +73,29 @@ public class MainRecommender {
 
             case OUTERWEAR -> {
                 OuterwearType newType = pickEnum(newScan, OuterwearType.class, "Pick an outerwear type:");
-                clothing = new Outerwear(newType, null, null, null, null);
+                clothing = new Outerwear(newType, null, null, null, null,null);
             }
 
             case PANTS -> {
                 PantsType newType = pickEnum(newScan, PantsType.class, "Pick a pants type:");
-                clothing = new Pants(newType, null, null, null, null);
+                clothing = new Pants(newType, null, null, null, null, null);
             }
 
             case SHIRT -> {
                 ShirtType newType = pickEnum(newScan, ShirtType.class, "Pick a shirt type:");
-                clothing = new Shirt(newType, null, null, null, null);
+                clothing = new Shirt(newType, null, null, null, null, null);
             }
 
             case SHOES -> {
                 ShoeType newType = pickEnum(newScan, ShoeType.class, "Pick a shoe type:");
-                clothing = new Shoes(newType, null, null, null, null);
+                clothing = new Shoes(newType, null, null, null, null, null);
             }
 
             case SOCKS -> {
                 SocksType newType = pickEnum(newScan, SocksType.class, "Pick a sock type:");
-                clothing = new Socks(newType, null, null, null, null);
+                clothing = new Socks(newType, null, null, null, null, null);
             }
+
 
             default -> throw new IllegalArgumentException("Unknown clothing type: " + type);
         }
@@ -103,12 +105,14 @@ public class MainRecommender {
         Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
         Color color = pickEnum(newScan, Color.class, "Pick a color:");
         Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
+        ActivityLevel level = pickEnum(newScan, ActivityLevel.class, "Pick an Activity Level:");
 
         // Return the completed object
         clothing.setFabric(fabric);
         clothing.setWeight(weight);
         clothing.setColor(color);
         clothing.setVibe(vibe);
+        clothing.setActivityLevel(level);
 
         return clothing;
     }
@@ -195,9 +199,21 @@ public class MainRecommender {
                         default -> v = Vibe.CASUAL; // arbitrary default
                     }
 
+                    System.out.println("How active will you be today?: \n 1: Low \n 2: Mediu   \n 3: High");
+                    int activity = newScan.nextInt();
+                    ActivityLevel a;
+
+                    switch (activity) {
+                        case 1 -> a = ActivityLevel.LOW;
+                        case 2 -> a = ActivityLevel.MEDIUM;
+                        case 3 -> a = ActivityLevel.HIGH;
+                        default -> a = ActivityLevel.LOW;
+                    }
+
+
                     WeatherLoader wl = new WeatherLoader("defualt path");
 
-                    recommender.makeRecommendation(date, wl, v, wardrobe);
+                    recommender.makeRecommendation(date, wl, v, a, wardrobe);
 
                     break;
                 }
@@ -217,21 +233,12 @@ public class MainRecommender {
     }
 
     public static void main(String[] args){
-        
-        /* 
-            Draft: 
 
-            System.out.println("Choose from: \n 1: Manual Addition \n 2: Import from text file, write each item as");
-            int x = newScan.nextInt();
-
-            if (x == 2) {
-                bool1 = false;
-            }
-        
-        */
+        while (true) {
+            pick();
+        }
 
         // Running for tests
-        pick();
     }
 
 }

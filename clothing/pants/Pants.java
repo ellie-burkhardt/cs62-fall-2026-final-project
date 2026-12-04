@@ -1,5 +1,6 @@
 package clothing.pants;
 
+import clothing.general.ActivityLevel;
 import clothing.general.Clothing;
 import clothing.general.Color;
 import clothing.general.Fabric;
@@ -12,8 +13,8 @@ public class Pants extends Clothing{
     private PantsType pantsType; 
 
     // Constructor
-    public Pants(PantsType pantsType, Fabric fabric, Weight weight, Color color, Vibe vibe) {
-        super(fabric, weight, color, vibe);
+    public Pants(PantsType pantsType, Fabric fabric, Weight weight, Color color, Vibe vibe, ActivityLevel level) {
+        super(fabric, weight, color, vibe, level);
         this.pantsType = pantsType;
     }
 
@@ -35,14 +36,16 @@ public class Pants extends Clothing{
         Vibe vibe = Vibe.FORMAL;
         Weight weight = Weight.HEAVYWEIGHT;
         Color color = Color.BLUE;
+        ActivityLevel level = ActivityLevel.HIGH;
     
-        Pants newpiece = new Pants(PantsType.KHAKIS,fabric,weight,color,vibe);
+        Pants newpiece = new Pants(PantsType.KHAKIS,fabric,weight,color,vibe,level);
         System.out.println(newpiece.getType());
         System.out.println(newpiece.getPantsType());
         System.out.println(newpiece.getColor());
         System.out.println(newpiece.getFabric());
         System.out.println(newpiece.getVibe());
         System.out.println(newpiece.getWeight());
+        System.out.println(newpiece.getActivityLevel());
 
 }
     

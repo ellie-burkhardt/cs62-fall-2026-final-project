@@ -8,14 +8,18 @@ public abstract class Clothing {
     private Weight weight;
     private Color color;
     private Vibe vibe;
+    private ActivityLevel level;
+
 
     // Constructor
-    public Clothing(Fabric fabric, Weight weight, Color color, Vibe vibe) {
+    public Clothing(Fabric fabric, Weight weight, Color color, Vibe vibe, ActivityLevel level) {
         // this.type = type;
         this.fabric = fabric;
         this.weight = weight;
         this.color = color;
         this.vibe = vibe;
+        this.level = level;
+ 
     }
 
     public abstract String getType();
@@ -44,6 +48,15 @@ public abstract class Clothing {
         return color;
     }
 
+
+    /**
+     *  Gets activity level
+     * @return activity level of item
+     */
+    public ActivityLevel getActivityLevel() {
+        return level;
+    }
+
     /**
      * Gets clothing vibe 
      * @return clothing vibe
@@ -68,4 +81,9 @@ public abstract class Clothing {
         this.vibe = vibe;
     }
 
+    public void setActivityLevel (ActivityLevel level){
+        this.level = level;
+    }
+
+   
 }
