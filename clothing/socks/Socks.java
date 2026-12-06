@@ -1,5 +1,6 @@
 package clothing.socks;
 
+import clothing.general.ActivityLevel;
 import clothing.general.Clothing;
 import clothing.general.Color;
 import clothing.general.Fabric;
@@ -11,8 +12,8 @@ public class Socks extends Clothing{
     private SocksType socksType; 
 
     // Constructor
-    public Socks(SocksType socksType, Fabric fabric, Weight weight, Color color, Vibe vibe) {
-        super(fabric, weight, color, vibe);
+    public Socks(SocksType socksType, Fabric fabric, Weight weight, Color color, Vibe vibe, ActivityLevel level) {
+        super(fabric, weight, color, vibe, level);
         this.socksType = socksType;
     }
 
@@ -33,14 +34,15 @@ public class Socks extends Clothing{
         Vibe vibe = Vibe.FORMAL;
         Weight weight = Weight.HEAVYWEIGHT;
         Color color = Color.BLUE;
+        ActivityLevel level = ActivityLevel.HIGH;
     
-        Socks newpiece = new Socks(SocksType.COMPRESSION,fabric,weight,color,vibe);
+        Socks newpiece = new Socks(SocksType.COMPRESSION,fabric,weight,color,vibe, level);
         System.out.println(newpiece.getType());
         System.out.println(newpiece.getSocksType());
         System.out.println(newpiece.getColor());
         System.out.println(newpiece.getFabric());
         System.out.println(newpiece.getVibe());
         System.out.println(newpiece.getWeight());
-
+        System.out.println(newpiece.getActivityLevel());
 }
 }

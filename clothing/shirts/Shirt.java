@@ -1,5 +1,6 @@
 package clothing.shirts;
 
+import clothing.general.ActivityLevel;
 import clothing.general.Clothing;
 import clothing.general.Color;
 import clothing.general.Fabric;
@@ -12,8 +13,8 @@ public class Shirt extends Clothing {
     private ShirtType shirtType; 
 
     // Constructor
-    public Shirt(ShirtType shirtType, Fabric fabric, Weight weight, Color color, Vibe vibe) {
-        super(fabric, weight, color, vibe);
+    public Shirt(ShirtType shirtType, Fabric fabric, Weight weight, Color color, Vibe vibe, ActivityLevel level) {
+        super(fabric, weight, color, vibe, level);
         this.shirtType = shirtType;
     }
 
@@ -35,14 +36,16 @@ public class Shirt extends Clothing {
         Vibe vibe = Vibe.FORMAL;
         Weight weight = Weight.HEAVYWEIGHT;
         Color color = Color.BLUE;
+        ActivityLevel level = ActivityLevel.HIGH;
     
-        Shirt newpiece = new Shirt(ShirtType.BUTTON_UP,fabric,weight,color,vibe);
+        Shirt newpiece = new Shirt(ShirtType.BUTTON_UP,fabric,weight,color,vibe, level);
         System.out.println(newpiece.getType());
         System.out.println(newpiece.getShirtType());
         System.out.println(newpiece.getColor());
         System.out.println(newpiece.getFabric());
         System.out.println(newpiece.getVibe());
         System.out.println(newpiece.getWeight());
+        System.out.println(newpiece.getActivityLevel());
 
 }
 }

@@ -26,6 +26,7 @@ import clothing.pants.*;
 import clothing.shirts.*;
 import clothing.shoes.*;
 import clothing.socks.*;
+import clothing.general.ActivityLevel;
 
 
 public class Recommender {
@@ -36,9 +37,7 @@ public class Recommender {
     private ArrayList<Clothing> shoeslist;
     private ArrayList<Clothing> sockslist;
 
-    public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, Wardrobe w){
-
-        List<WeatherData> Weather_Data = wl.loadFromFile("/Downloads/cs62/workspace/cs62-fall-2026-final-project/data/processed/claremont_weather_data.txt");
+    public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, ActivityLevel a, Wardrobe w){
 
         WeatherData wd = wl.getData(date);
 
@@ -49,17 +48,16 @@ public class Recommender {
         shoeslist = w.getClothing("shoes");
         sockslist = w.getClothing("socks");
 
-        ArrayList<ArrayList<Clothing>> bigList = new ArrayList<>(List.of(outerlist, pantslist, shirtlist, shoeslist, sockslist));
 
-        Outerwear outerwear = findBestMatch(outerlist, null, wd, v, null);
+        Outerwear outerwear = findBestMatch(outerlist, null, wd, v,null, a);
 
-        Pants pants = findBestMatch(pantslist, null, wd, v, null);
+        Pants pants = findBestMatch(pantslist, null, wd, v, null,a);
 
-        Shirt shirt = findBestMatch(shirtlist, null, wd, v, null);
+        Shirt shirt = findBestMatch(shirtlist, null, wd, v, null, a);
 
-        Shoes shoes = findBestMatch(shoeslist, null, wd, v, null);
+        Shoes shoes = findBestMatch(shoeslist, null, wd, v, null, a);
 
-        Socks socks = findBestMatch(sockslist, null, wd, v, null);
+        Socks socks = findBestMatch(sockslist, null, wd, v, null, a);
 
          // Make sure every clothing category has an available match
         if (outerwear == null || pants == null || shirt == null ||
@@ -68,7 +66,8 @@ public class Recommender {
         }
 
         // Create and return the outfit
-        Outfit returnedOutfit = new Outfit(outerwear, pants, shirt, shoes, socks);
+        Outfit returnedOutfit = new Outfit(outerwear, pants, shirt, shoes, socks, wd);
+
 
         return returnedOutfit;
 
@@ -86,7 +85,7 @@ public class Recommender {
      * @param color
      * @return
      */
-    public static <generalObj extends Clothing> generalObj findBestMatch(ArrayList<Clothing> clothingList, Class<generalObj> clothingType, WeatherData weather, Vibe vibe, Color color){
+    public static <generalObj extends Clothing> generalObj findBestMatch(ArrayList<Clothing> clothingList, Class<generalObj> clothingType, WeatherData weather, Vibe vibe, Color color, ActivityLevel level){
         
         // Initialize generalObj
         generalObj bestMatch = null; 
@@ -102,7 +101,7 @@ public class Recommender {
             generalObj item = clothingType.cast(clothing);
 
             int score = calculateScore(
-                item, weather, vibe, color
+                item, weather, vibe, color, level
             );
 
             if (score > highestScore) {
@@ -126,13 +125,12 @@ public class Recommender {
      * @param color
      * @return
      */
-    public static int calculateScore(Clothing item, WeatherData weather, Vibe vibe, Color color) {
+    public static int calculateScore(Clothing item, WeatherData weather, Vibe vibe, Color color, ActivityLevel level) {
 
         int score = 0;
 
         double high = weather.getHighF();
-        double low = weather.getLowF();
-        double rain = weather.getPrecipitationMm();
+    
 
         // Score clothing weight based on temperature
         switch (item.getWeight()) {
@@ -158,6 +156,11 @@ public class Recommender {
                 else {score -= 2;}
             }
         }
+
+    
+
+        // Score activity level
+        if (item.getActivityLevel() == level) {score +=2;}
 
         // Score vibe
         if (item.getVibe() == vibe) {score += 2;}
@@ -212,7 +215,7 @@ public class Recommender {
         int score = 0;
 
         double high = weather.getHighF();
-        double low = weather.getLowF();
+
         double rain = weather.getPrecipitationMm();
 
         switch (fabric) {
@@ -271,7 +274,7 @@ public class Recommender {
         double high = weather.getHighF();
         double low = weather.getLowF();
         double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
+
 
         switch (outerwear.getOuterwearType()) {
 
@@ -353,6 +356,7 @@ public class Recommender {
 
                 // also look at low bc shorts are bad in cold
                 if (low < 45) {score -= 3;}
+                if (rain >= 5) {score -= 2;}
             }
 
             case SWEATPANTS -> {
@@ -399,6 +403,7 @@ public class Recommender {
                 else if (high < 60) {score -= 3;}
 
                 if (low < 45) {score -= 3;}
+                if (rain >= 5) {score -= 2;}
             }
 
         }
@@ -415,8 +420,8 @@ public class Recommender {
 
         double high = weather.getHighF();
         double low = weather.getLowF();
-        double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
+        
+        
 
         switch (shirt.getShirtType()) {
 
@@ -486,7 +491,7 @@ public class Recommender {
         double high = weather.getHighF();
         double low = weather.getLowF();
         double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
+        
 
         switch (shoes.getShoeType()) {
 
@@ -562,8 +567,7 @@ public class Recommender {
 
         double high = weather.getHighF();
         double low = weather.getLowF();
-        double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
+       
 
         switch (socks.getSocksType()) {
 
