@@ -6,7 +6,7 @@
  * 
  * -- Ellie
  * 
- * // TODO: Check for errors and add coments 
+ *
  * 
  */
 
@@ -14,13 +14,10 @@ package wardrobe_recs;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 import clothing.general.Clothing;
-//import clothing.general.ClothingType;
 import clothing.general.Color;
 import clothing.general.Fabric;
 import clothing.general.Vibe;
-//import clothing.general.Weight;
 import clothing.outerwear.*;
 import clothing.pants.*;
 import clothing.shirts.*;
@@ -38,7 +35,7 @@ public class Recommender {
 
     public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, Wardrobe w){
 
-        List<WeatherData> Weather_Data = wl.loadFromFile("data/processed/claremont_weather_data.txt");
+        //List<WeatherData> Weather_Data = wl.loadFromFile("data/processed/claremont_weather_data.txt");
 
         WeatherData wd = wl.getData(date);
 
@@ -49,8 +46,6 @@ public class Recommender {
         shirtlist = w.getClothing("Shirt");
         shoeslist = w.getClothing("Shoe");
         sockslist = w.getClothing("Sock");
-
-        ArrayList<ArrayList<Clothing>> bigList = new ArrayList<>(List.of(outerlist, pantslist, shirtlist, shoeslist, sockslist));
         
         Outerwear outerwear = findBestMatch(outerlist, Outerwear.class, wd, v, null);
         
@@ -110,7 +105,7 @@ public class Recommender {
                 bestMatch = item;
             }
         }
-        
+
         return bestMatch;
         
 
@@ -131,8 +126,6 @@ public class Recommender {
         int score = 0;
 
         double high = weather.getHighF();
-        double low = weather.getLowF();
-        double rain = weather.getPrecipitationMm();
 
         // Score clothing weight based on temperature
         switch (item.getWeight()) {
@@ -212,7 +205,6 @@ public class Recommender {
         int score = 0;
 
         double high = weather.getHighF();
-        double low = weather.getLowF();
         double rain = weather.getPrecipitationMm();
 
         switch (fabric) {
@@ -271,7 +263,6 @@ public class Recommender {
         double high = weather.getHighF();
         double low = weather.getLowF();
         double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
 
         switch (outerwear.getOuterwearType()) {
 
@@ -339,8 +330,6 @@ public class Recommender {
 
         double high = weather.getHighF();
         double low = weather.getLowF();
-        double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
 
         switch (pants.getPantsType()){
             
@@ -415,8 +404,6 @@ public class Recommender {
 
         double high = weather.getHighF();
         double low = weather.getLowF();
-        double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
 
         switch (shirt.getShirtType()) {
 
@@ -486,7 +473,6 @@ public class Recommender {
         double high = weather.getHighF();
         double low = weather.getLowF();
         double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
 
         switch (shoes.getShoeType()) {
 
@@ -562,8 +548,6 @@ public class Recommender {
 
         double high = weather.getHighF();
         double low = weather.getLowF();
-        double rain = weather.getPrecipitationMm();
-        double gradient = weather.getGradientF();
 
         switch (socks.getSocksType()) {
 

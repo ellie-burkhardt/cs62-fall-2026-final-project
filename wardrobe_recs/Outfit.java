@@ -45,12 +45,12 @@ public class Outfit {
 
     @Override
     public String toString() {
-        return "Your Outfit ✨\n" +
-                "Outerwear: " + outer + "\n" +
-                "Top: " + shirt + "\n" +
-                "Bottoms: " + pants + "\n" +
-                "Shoes: " + shoes + "\n" +
-                "Socks: " + socks;
+        return "\nYour Outfit: \n" +
+                "   Outerwear: " + outer + "\n" +
+                "   Top: " + shirt + "\n" +
+                "   Bottoms: " + pants + "\n" +
+                "   Shoes: " + shoes + "\n" +
+                "   Socks: " + socks;
     }
 
 

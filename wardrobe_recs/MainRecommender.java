@@ -17,11 +17,6 @@ import clothing.socks.Socks;
 import clothing.socks.SocksType;
 import java.util.InputMismatchException;
 import java.util.Scanner;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.LocalDate;
 
 import java.nio.file.Files;
@@ -232,7 +227,13 @@ public class MainRecommender {
 
                     Outfit fit = recommender.makeRecommendation(date, wl, v, wardrobe);
 
-                    System.out.println(fit.toString());
+                    try{
+                        System.out.println(fit.toString());
+                    }
+                    catch (NullPointerException e){
+                        System.out.print("Not enough wardrobe items to make a full outfit");
+                    }
+                    
 
                     break;
                 }

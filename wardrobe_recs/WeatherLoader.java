@@ -26,8 +26,8 @@ public class WeatherLoader{
     public List<WeatherData> loadFromFile(String filePath) {
 
         List<WeatherData> readings = new ArrayList<>();
+        List<LocalDate> unavailableDates = new ArrayList<>();
 
-        // TODO: cite this line of code from GeeksForGeeks
         Path path = Path.of(filePath).toAbsolutePath().normalize();
 
         if (!Files.exists(path)) {
@@ -35,37 +35,46 @@ public class WeatherLoader{
             return readings;
         }
 
-        // Store all lines
-        List<String> lines; 
+        List<String> lines;
 
-        try { 
-            lines = Files.readAllLines(Path.of(filePath));
-        } 
-        
+        try {
+            lines = Files.readAllLines(path);
+        }
         catch (IOException e) {
             System.out.println("Could not read weather file: " + e.getMessage());
             return readings;
         }
 
-        // Now parse by line
+        // parse the rows and skip the header :)
         for (int i = 1; i < lines.size(); i++) {
 
             String line = lines.get(i);
 
-            // Skip blank lines
-            if (line.isBlank()) { 
+            if (line.isBlank()) {
                 continue;
             }
 
-            // split by two or more spaces "\\s+" <-- syntax for spaces
-            String[] p = line.trim().split("\\s+");  
-            // what to do with the data that doesn't have certain items?
+            String[] p = line.trim().split("\\s+");
 
             try {
 
-                // line has all 7 columns?
                 if (p.length < 7) {
-                    System.out.println("Skipping incomplete weather row: " + line);
+                    unavailableDates.add(LocalDate.parse(p[0]));
+                    continue;
+                }
+
+                // check the unavailable weather stuff
+                boolean hasNA = false;
+
+                for (int j = 1; j < 7; j++) {
+                    if (p[j].equalsIgnoreCase("NA")) {
+                        hasNA = true;
+                        break;
+                    }
+                }
+
+                if (hasNA) {
+                    unavailableDates.add(LocalDate.parse(p[0]));
                     continue;
                 }
 
@@ -80,22 +89,33 @@ public class WeatherLoader{
                 );
 
                 readings.add(weather);
-                
-    
-                }
-            // TODO: don't understand this syntax but f it we ball
-            catch (NumberFormatException | NullPointerException e) {
-                System.out.println("Skipping invalid weather row: " + line);
+
             }
-                  
+            catch (NumberFormatException | NullPointerException e) {
+                // skip rows with bad numerical values
+                try {
+                    unavailableDates.add(LocalDate.parse(p[0]));
+                }
+                catch (Exception ignored) {
+                    // ignore rows with invalid dates
+                }
+            }
         }
-        
-        // CHECK!!!
-        System.out.println("Successfully loaded " + readings.size() + " weather readings.");
+
+        if (unavailableDates.isEmpty()) {
+            System.out.println("All weather dates have complete data!");
+        }
+        else {
+            System.out.println("The following dates contain incomplete data:\n");
+
+            for (LocalDate date : unavailableDates) {
+                System.out.println("  - " + date);
+            }
+        }
 
         return readings;
-       
     }
+
 
     /**
      * 
