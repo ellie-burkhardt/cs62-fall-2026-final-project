@@ -68,4 +68,12 @@ public abstract class Clothing {
         this.vibe = vibe;
     }
 
+    @Override
+    public String toString() {
+        return color + " " + getType()
+                + " | " + fabric
+                + " | " + weight
+                + " | Vibe: " + vibe;
+    }
+
 }

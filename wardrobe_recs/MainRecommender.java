@@ -17,7 +17,15 @@ import clothing.socks.Socks;
 import clothing.socks.SocksType;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 
 public class MainRecommender {
@@ -51,7 +59,7 @@ public class MainRecommender {
             System.out.println("------------------------------------------------------------");
             System.out.print("Enter a number: ");
             int choice = scan.nextInt();
-            System.out.println("------------------------------------------------------------");
+            System.out.println("\n------------------------------------------------------------");
 
             if (choice >= 1 && choice <= options.length) {
                 return options[choice - 1];
@@ -125,14 +133,27 @@ public class MainRecommender {
 
         while (start){
             
-            System.out.println("Pick Between: \n 0: Exit \n 1: Add Outerwear \n 2: Add Pants\n 3: Add Shirts \n 4: Add Shoes \n 5: Add Socks \n 6: Show Wardrobe \n 7: Make Outfit Recommendation");
-            
+            //System.out.println("Pick Between: \n 0: Exit \n 1: Add Outerwear \n 2: Add Pants\n 3: Add Shirts \n 4: Add Shoes \n 5: Add Socks \n 6: Show Wardrobe \n 7: Make Outfit Recommendation");
+            System.out.println("""
+
+            Pick Between:
+              0: Exit
+              1: Add Outerwear
+              2: Add Pants
+              3: Add Shirts
+              4: Add Shoes
+              5: Add Socks
+              6: Show Wardrobe
+              7: Make Outfit Recommendation
+              8: Automatically Populate Wardrobe
+            """);
+
             try {
                 
                 System.out.println("------------------------------------------------------------");
                 System.out.print("Enter a number: ");
                 int i = newScan.nextInt();
-                System.out.println("------------------------------------------------------------");
+                System.out.println("\n------------------------------------------------------------");
 
             // Uses a switch to pick cases
             switch (i) {
@@ -168,22 +189,31 @@ public class MainRecommender {
                 }
 
                 case 6 -> {
-                    wardrobe.toString(); 
+                    System.out.println(wardrobe.toString()); 
                     break;
                 }
 
                 case 7 -> {
-                    System.out.println("What is the date today? First Year:");
+
+                    System.out.println("Please enter a date");
+                    System.out.print("Year: ");
                     int year = newScan.nextInt();
-                    System.out.println("Next the month (as an integer):");
+
+                    System.out.print("Month (as an integer): ");
                     int mo = newScan.nextInt();
-                    System.out.println("And the day:");
+
+                    System.out.print("Day: ");
                     int day = newScan.nextInt();
 
                     LocalDate date = LocalDate.of(year, mo, day);
+
+                    System.out.println("\nWhat is the vibe?: \n 1: Casual \n 2: Formal \n 3: Sporty \n 4: Business \n 5: Streetwear");
                     
-                    System.out.println("What is the vibe?: \n 1: Casual \n 2: Formal \n 3: Sporty \n 4: Business \n 5: Streetwear");
+                    System.out.println("\n------------------------------------------------------------");
+                    System.out.print("Enter a number: ");
                     int vibe = newScan.nextInt();
+                    System.out.println("------------------------------------------------------------");
+
                     Vibe v;
 
                     switch (vibe) {
@@ -192,46 +222,128 @@ public class MainRecommender {
                         case 3 -> v = Vibe.SPORTY;
                         case 4 -> v = Vibe.BUSINESS;
                         case 5 -> v = Vibe.STREETWEAR;
-                        default -> v = Vibe.CASUAL; // arbitrary default
+                        default -> v = Vibe.CASUAL;
                     }
 
-                    WeatherLoader wl = new WeatherLoader("defualt path");
+                    //String weatherPath = "/Users/ellie/Documents/cs62/cs62-fall-2026-final-project/data/processed/claremont_weather_data.txt";
 
-                    recommender.makeRecommendation(date, wl, v, wardrobe);
+                    String weatherPath = "data/processed/claremont_weather_data.txt";
+                    WeatherLoader wl = new WeatherLoader(weatherPath);
+
+                    Outfit fit = recommender.makeRecommendation(date, wl, v, wardrobe);
+
+                    System.out.println(fit.toString());
 
                     break;
                 }
 
+                case 8 -> {
+                    populateWardrobe();
+                    break;
+                }
+
                 default -> {
-                    System.out.println("Invalid Choice! Try again.");
+                    System.out.println("Invalid Choice! Try again.\n");
                 }
 
             }
             }
             catch (InputMismatchException e) {
-                System.out.println("Please enter a number!");
+                System.out.println("\nPlease enter a number:\n");
                 newScan.nextLine();   
 
             }
         }
     }
 
-    public static void main(String[] args){
-        
-        /* 
-            Draft: 
+    // I'm lazy so here is some automatic clothing adders
+    public static void populateWardrobe() {
 
-            System.out.println("Choose from: \n 1: Manual Addition \n 2: Import from text file, write each item as");
-            int x = newScan.nextInt();
+        // Outerwear
+        Outerwear jacket = new Outerwear(
+            OuterwearType.JACKET, 
+            Fabric.COTTON, 
+            Weight.MIDWEIGHT, 
+            Color.BLACK, 
+            Vibe.CASUAL
+        );
 
-            if (x == 2) {
-                bool1 = false;
-            }
-        
-        */
+        Outerwear hoodie = new Outerwear(
+            OuterwearType.JACKET, 
+            Fabric.COTTON, 
+            Weight.HEAVYWEIGHT, 
+            Color.WHITE, 
+            Vibe.STREETWEAR
+        );
 
-        // Running for tests
-        pick();
+        // Pants
+        Pants jeans = new Pants(
+            PantsType.JEANS, 
+            Fabric.DENIM, 
+            Weight.MIDWEIGHT, 
+            Color.BLUE, 
+            Vibe.CASUAL
+        );
+
+        Pants trousers = new Pants(
+            PantsType.JEANS, 
+            Fabric.COTTON, 
+            Weight.MIDWEIGHT, 
+            Color.BLACK, 
+            Vibe.FORMAL
+        );
+
+        // Shirts
+        Shirt tShirt = new Shirt(
+            ShirtType.TSHIRT, 
+            Fabric.COTTON, 
+            Weight.LIGHTWEIGHT, 
+            Color.WHITE, 
+            Vibe.CASUAL
+        );
+
+        Shirt formalShirt = new Shirt(
+            ShirtType.BUTTON_UP, 
+            Fabric.COTTON, 
+            Weight.LIGHTWEIGHT, 
+            Color.WHITE, 
+            Vibe.FORMAL
+        );
+
+        // Shoes
+        Shoes sneakers = new Shoes(
+            ShoeType.SNEAKERS, 
+            Fabric.LEATHER, 
+            Weight.MIDWEIGHT, 
+            Color.WHITE, 
+            Vibe.CASUAL
+        );
+
+        // Socks
+        Socks socks = new Socks(
+            SocksType.CREW, 
+            Fabric.COTTON, 
+            Weight.LIGHTWEIGHT, 
+            Color.BLACK, 
+            Vibe.CASUAL
+        );
+
+        // Add everything to the wardrobe
+        wardrobe.addClothing(jacket);
+        wardrobe.addClothing(hoodie);
+        wardrobe.addClothing(jeans);
+        wardrobe.addClothing(trousers);
+        wardrobe.addClothing(tShirt);
+        wardrobe.addClothing(formalShirt);
+        wardrobe.addClothing(sneakers);
+        wardrobe.addClothing(socks);
+
+        System.out.println("Wardrobe successfully populated!");
     }
 
+    public static void main(String[] args){
+
+        pick(); 
+
+    }
 }

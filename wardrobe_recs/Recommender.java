@@ -16,11 +16,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import clothing.general.Clothing;
-import clothing.general.ClothingType;
+//import clothing.general.ClothingType;
 import clothing.general.Color;
 import clothing.general.Fabric;
 import clothing.general.Vibe;
-import clothing.general.Weight;
+//import clothing.general.Weight;
 import clothing.outerwear.*;
 import clothing.pants.*;
 import clothing.shirts.*;
@@ -38,7 +38,7 @@ public class Recommender {
 
     public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, Wardrobe w){
 
-        List<WeatherData> Weather_Data = wl.loadFromFile("/Downloads/cs62/workspace/cs62-fall-2026-final-project/data/processed/claremont_weather_data.txt");
+        List<WeatherData> Weather_Data = wl.loadFromFile("data/processed/claremont_weather_data.txt");
 
         WeatherData wd = wl.getData(date);
 
@@ -51,17 +51,18 @@ public class Recommender {
 
         ArrayList<ArrayList<Clothing>> bigList = new ArrayList<>(List.of(outerlist, pantslist, shirtlist, shoeslist, sockslist));
 
-        Outerwear outerwear = findBestMatch(outerlist, null, wd, v, null);
+        Outerwear outerwear = findBestMatch(outerlist, Outerwear.class, wd, v, null);
 
-        Pants pants = findBestMatch(pantslist, null, wd, v, null);
+        Pants pants = findBestMatch(pantslist, Pants.class, wd, v, null);
 
-        Shirt shirt = findBestMatch(shirtlist, null, wd, v, null);
+        Shirt shirt = findBestMatch(shirtlist, Shirt.class, wd, v, null);
 
-        Shoes shoes = findBestMatch(shoeslist, null, wd, v, null);
+        Shoes shoes = findBestMatch(shoeslist, Shoes.class, wd, v, null);
 
-        Socks socks = findBestMatch(sockslist, null, wd, v, null);
+        Socks socks = findBestMatch(sockslist, Socks.class, wd, v, null);
 
-         // Make sure every clothing category has an available match
+        // TODO: write code so this doesn't happen
+        // Make sure every clothing category has an available match
         if (outerwear == null || pants == null || shirt == null ||
             shoes == null || socks == null) {
             return null;
@@ -92,6 +93,9 @@ public class Recommender {
         generalObj bestMatch = null; 
         int highestScore = -1; 
 
+        // delete
+        System.out.println(clothingList.toString());
+
         for (Clothing clothing : clothingList) {
 
              // Only consider the actual clothing category
@@ -105,14 +109,20 @@ public class Recommender {
                 item, weather, vibe, color
             );
 
+            // delete
+            
+            System.out.println("score: " + score);
+
             if (score > highestScore) {
                 highestScore = score;
                 bestMatch = item;
             }
         }
 
-        // Score must sort of count...
-        return highestScore >= 3 ? bestMatch : null;
+        // delete
+        System.out.println("high: " + highestScore);
+
+        return bestMatch;
 
     }
 
@@ -242,7 +252,7 @@ public class Recommender {
             case POLYESTER -> {
                 if (high >= 65 && high <= 85) score += 2;
 
-                // remember that polyester dries relatively quickly
+                // remember that polyester dries quickly
                 if (rain >= 0.5) score += 1;
             }
 

@@ -43,5 +43,15 @@ public class Outfit {
         return socks; 
     }
 
+    @Override
+    public String toString() {
+        return "Your Outfit ✨\n" +
+                "Outerwear: " + outer + "\n" +
+                "Top: " + shirt + "\n" +
+                "Bottoms: " + pants + "\n" +
+                "Shoes: " + shoes + "\n" +
+                "Socks: " + socks;
+    }
+
 
 }

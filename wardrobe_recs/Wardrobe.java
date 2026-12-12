@@ -1,9 +1,9 @@
 package wardrobe_recs;
 
 import java.util.HashMap;
-import java.util.InputMismatchException;
+//import java.util.InputMismatchException;
 import java.util.ArrayList;
-import java.util.Scanner;
+//import java.util.Scanner;
 
 import clothing.general.Clothing;
 import java.lang.StringBuilder;
@@ -83,29 +83,44 @@ public class Wardrobe {
      * toString method that prints out all clothes separated by category
      */
     @Override 
-    public String toString(){
+    public String toString() {
+
         StringBuilder sb = new StringBuilder();
         String newline = System.lineSeparator();
-        sb.append("Total number of clothing items :" + this.getTotalClothing() + "\n");
-        
+
+        sb.append(newline);
+        sb.append("Total number of clothing items: \n")
+        .append(this.getTotalClothing())
+        .append(newline);
+
         for (HashMap.Entry<String, ArrayList<Clothing>> entry : clothes.entrySet()) {
-            sb.append(entry.getKey()).append(":").append(newline);
+
+            sb.append(newline);
+            sb.append(" -> ").append(entry.getKey().toUpperCase());
+            sb.append(" (").append(entry.getValue().size()).append(")");
+            sb.append(newline);
+
+            sb.append("────────────────────────────────────────")
+            .append(newline);
+
+            int count = 1;
 
             for (Clothing item : entry.getValue()) {
-                sb.append("- ").append(item).append(newline);
+
+                sb.append("    ")
+                .append(count++)
+                .append(". ")
+                .append(item.toString())
+                .append(newline);
             }
         }
 
         return sb.toString();
-    
     }
 
             
     public static void main(String[] args){
         
     } 
-
-   
-
 
 }

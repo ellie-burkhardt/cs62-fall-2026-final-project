@@ -28,7 +28,9 @@ public class Socks extends Clothing{
     public String getType() {
         return "Sock";
     }
-     public static void main(String[] args){
+
+    
+    public static void main(String[] args){
         Fabric fabric = Fabric.COTTON;
         Vibe vibe = Vibe.FORMAL;
         Weight weight = Weight.HEAVYWEIGHT;
@@ -42,5 +44,5 @@ public class Socks extends Clothing{
         System.out.println(newpiece.getVibe());
         System.out.println(newpiece.getWeight());
 
-}
+    }
 }
