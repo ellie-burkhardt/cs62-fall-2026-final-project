@@ -19,9 +19,6 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.time.LocalDate;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 
 public class MainRecommender {
     
