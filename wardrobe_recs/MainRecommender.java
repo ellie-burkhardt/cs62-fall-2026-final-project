@@ -15,6 +15,8 @@ import clothing.shoes.Shoes;
 import clothing.shoes.ShoeType;
 import clothing.socks.Socks;
 import clothing.socks.SocksType;
+
+import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.time.LocalDate;
@@ -136,8 +138,10 @@ public class MainRecommender {
               4: Add Shoes
               5: Add Socks
               6: Show Wardrobe
-              7: Make Outfit Recommendation
-              8: Automatically Populate Wardrobe
+              7: Remove Item
+              8: Make Outfit Recommendation
+              9: Automatically Populate Wardrobe
+
             """);
 
             try {
@@ -186,6 +190,38 @@ public class MainRecommender {
                 }
 
                 case 7 -> {
+                    System.out.println("What type of clothing would you like to remove?");
+                    String type = newScan.nextLine();
+
+                    ArrayList<Clothing> clothingList = wardrobe.getClothing(type);
+
+                    if (clothingList.isEmpty()) {
+                        System.out.println("No clothing of that type found!");
+                    } else {
+                        System.out.println("Select the clothing item you want to remove:");
+
+                        for (int k = 0; k < clothingList.size(); k++) {
+                            System.out.println((k + 1) + ". " + clothingList.get(k));
+                        }
+
+                        int choice = newScan.nextInt();
+                        newScan.nextLine();
+
+                        if (choice >= 1 && choice <= clothingList.size()) {
+                            Clothing clothing = clothingList.get(choice - 1);
+                            wardrobe.removeClothing(clothing);
+
+                            System.out.println("Clothing successfully removed!");
+                        } 
+                        else {
+                            System.out.println("Invalid selection!");
+                        }
+                    }
+
+                    break;
+                }
+
+                case 8 -> {
 
                     System.out.println("Please enter a date");
                     System.out.print("Year: ");
@@ -222,20 +258,22 @@ public class MainRecommender {
                     String weatherPath = "data/processed/claremont_weather_data.txt";
                     WeatherLoader wl = new WeatherLoader(weatherPath);
 
+
+
                     Outfit fit = recommender.makeRecommendation(date, wl, v, wardrobe);
 
                     try{
                         System.out.println(fit.toString());
                     }
                     catch (NullPointerException e){
-                        System.out.print("Not enough wardrobe items to make a full outfit");
+                        System.out.print("One of two issues has occured. Either " + date + " is an invalid date."
+                        + "\n Or, there are not enough items to populate the wardrobe. Please check both.");
                     }
                     
-
                     break;
                 }
 
-                case 8 -> {
+                case 9 -> {
                     populateWardrobe();
                     break;
                 }

@@ -39,6 +39,10 @@ public class Recommender {
 
         WeatherData wd = wl.getData(date);
 
+        if (wd == null){
+            return null;
+        }
+
         // store each type of clothes in their own list\
 
         outerlist = w.getClothing("Outerwear");
@@ -154,9 +158,6 @@ public class Recommender {
 
         // Score vibe
         if (item.getVibe() == vibe) {score += 2;}
-
-        // Score color
-        if (item.getColor() == color) {score += 1;}
 
         // Add specific weather suitability score
         score += calculateWeatherScore(item, weather);

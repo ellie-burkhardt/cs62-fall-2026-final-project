@@ -4,14 +4,13 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
-//import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-//import java.util.zip.DataFormatException;
 
 public class WeatherLoader{
 
-    private final List<WeatherData> readings;
+    private final HashMap<LocalDate, WeatherData> readings;
 
     public WeatherLoader(String filePath) {
         this.readings = loadFromFile(filePath);
@@ -22,9 +21,9 @@ public class WeatherLoader{
      * @param filePath
      * @return WeatherData parsed into a List of WeatherData objects
      */
-    public List<WeatherData> loadFromFile(String filePath) {
+    public HashMap<LocalDate, WeatherData> loadFromFile(String filePath) {
 
-        List<WeatherData> readings = new ArrayList<>();
+        HashMap<LocalDate, WeatherData> readings = new HashMap<>();
         List<LocalDate> unavailableDates = new ArrayList<>();
 
         Path path = Path.of(filePath).toAbsolutePath().normalize();
@@ -87,7 +86,7 @@ public class WeatherLoader{
                     Double.parseDouble(p[6])
                 );
 
-                readings.add(weather);
+                readings.put(weather.getDate(), weather);
 
             }
             catch (NumberFormatException | NullPointerException e) {
@@ -123,13 +122,7 @@ public class WeatherLoader{
      */
     public WeatherData getData(LocalDate date){
 
-        for (WeatherData w : readings){
-            if (w.getDate().equals(date)){
-                return w;
-            }
-        }
-
-        return null;
+        return readings.get(date);
 
     }
 
