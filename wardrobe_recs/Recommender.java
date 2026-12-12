@@ -42,21 +42,22 @@ public class Recommender {
 
         WeatherData wd = wl.getData(date);
 
-        // store each type of clothes in their own list
-        outerlist = w.getClothing("outerwear");
-        pantslist = w.getClothing("pants");
-        shirtlist = w.getClothing("shirt");
-        shoeslist = w.getClothing("shoes");
-        sockslist = w.getClothing("socks");
+        // store each type of clothes in their own list\
+
+        outerlist = w.getClothing("Outerwear");
+        pantslist = w.getClothing("Pants");
+        shirtlist = w.getClothing("Shirt");
+        shoeslist = w.getClothing("Shoe");
+        sockslist = w.getClothing("Sock");
 
         ArrayList<ArrayList<Clothing>> bigList = new ArrayList<>(List.of(outerlist, pantslist, shirtlist, shoeslist, sockslist));
-
+        
         Outerwear outerwear = findBestMatch(outerlist, Outerwear.class, wd, v, null);
-
+        
         Pants pants = findBestMatch(pantslist, Pants.class, wd, v, null);
-
+        
         Shirt shirt = findBestMatch(shirtlist, Shirt.class, wd, v, null);
-
+        
         Shoes shoes = findBestMatch(shoeslist, Shoes.class, wd, v, null);
 
         Socks socks = findBestMatch(sockslist, Socks.class, wd, v, null);
@@ -91,10 +92,7 @@ public class Recommender {
         
         // Initialize generalObj
         generalObj bestMatch = null; 
-        int highestScore = -1; 
-
-        // delete
-        System.out.println(clothingList.toString());
+        int highestScore = Integer.MIN_VALUE; 
 
         for (Clothing clothing : clothingList) {
 
@@ -105,24 +103,16 @@ public class Recommender {
 
             generalObj item = clothingType.cast(clothing);
 
-            int score = calculateScore(
-                item, weather, vibe, color
-            );
-
-            // delete
-            
-            System.out.println("score: " + score);
+            int score = calculateScore(item, weather, vibe, color);
 
             if (score > highestScore) {
                 highestScore = score;
                 bestMatch = item;
             }
         }
-
-        // delete
-        System.out.println("high: " + highestScore);
-
+        
         return bestMatch;
+        
 
     }
 

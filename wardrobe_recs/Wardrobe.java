@@ -28,6 +28,9 @@ public class Wardrobe {
     public void addClothing (Clothing clothing){
         String type = clothing.getType(); 
 
+        // delete
+        System.out.println("Adding clothing with type: " + type);
+
         // Add a new array list if the type of clothing is not present in the HashMap
         // BONUS: fun little .putIfAbsent method from HashMap documentation
         clothes.putIfAbsent(type, new ArrayList<>());
@@ -57,6 +60,7 @@ public class Wardrobe {
      * @return the ArrayList of the clothing type
      */
     public ArrayList<Clothing> getClothing(String type) {
+
         if (clothes.containsKey(type)) {
             return clothes.get(type);
         }
