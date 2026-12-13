@@ -1,12 +1,30 @@
 package wardrobe_recs;
 
 import java.util.HashMap;
-//import java.util.InputMismatchException;
+import java.util.List;
 import java.util.ArrayList;
-//import java.util.Scanner;
 
 import clothing.general.Clothing;
+import clothing.general.Color;
+import clothing.general.Fabric;
+import clothing.general.Vibe;
+import clothing.general.Weight;
+import clothing.outerwear.Outerwear;
+import clothing.outerwear.OuterwearType;
+import clothing.pants.Pants;
+import clothing.pants.PantsType;
+import clothing.shirts.Shirt;
+import clothing.shirts.ShirtType;
+import clothing.shoes.ShoeType;
+import clothing.shoes.Shoes;
+import clothing.socks.Socks;
+import clothing.socks.SocksType;
+
+import java.io.IOException;
 import java.lang.StringBuilder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 
 
@@ -18,6 +36,49 @@ public class Wardrobe {
     // Constructor
     public Wardrobe() {
         clothes = new HashMap<>();
+    }
+
+    private static Clothing createClothing(String[] fields) {
+
+        String category = fields[0].trim().toLowerCase();
+        String subtype = fields[1].trim();
+
+        Fabric fabric = Fabric.valueOf(fields[2].trim());
+        Weight weight = Weight.valueOf(fields[3].trim());
+        Color color = Color.valueOf(fields[4].trim());
+        Vibe vibe = Vibe.valueOf(fields[5].trim());
+
+        return switch (category) {
+
+            case "outerwear" -> new Outerwear(
+                OuterwearType.valueOf(subtype),
+                fabric, weight, color, vibe
+            );
+
+            case "pants" -> new Pants(
+                PantsType.valueOf(subtype),
+                fabric, weight, color, vibe
+            );
+
+            case "shirt", "shirts" -> new Shirt(
+                ShirtType.valueOf(subtype),
+                fabric, weight, color, vibe
+            );
+
+            case "shoe", "shoes" -> new Shoes(
+                ShoeType.valueOf(subtype),
+                fabric, weight, color, vibe
+            );
+
+            case "sock", "socks" -> new Socks(
+                SocksType.valueOf(subtype),
+                fabric, weight, color, vibe
+            );
+
+            default -> throw new IllegalArgumentException(
+                "Unknown clothing type: " + fields[0]
+            );
+        };
     }
 
     /**
@@ -122,8 +183,120 @@ public class Wardrobe {
         return sb.toString();
     }
 
-            
+    // Functionality to help the user store their wardrobe
+
+    private static Path getUsersFile(String username) {
+
+        String name = username.trim();
+
+        if (name.isEmpty() || name.length() > 30) {
+            throw new IllegalArgumentException("Invalid username.");
+        }
+
+        for (char c : name.toCharArray()) {
+
+            // https://www.geeksforgeeks.org/java/character-isletterordigit-in-java-with-examples/ <- documentation
+            if (!Character.isLetterOrDigit(c) && c != '_' && c != '-') {
+                throw new IllegalArgumentException(
+                    "Username must contain only letters, numbers, _ or -."
+                );
+            }
+
+        }
+
+        return Path.of("data", "wardrobes", username.trim() + ".txt");
+    }
+
+    public void saveForUser(String username) throws IOException {
+
+        Path file = getUsersFile(username);
+
+        // make the directory if it doesn't exist
+        Files.createDirectories(file.getParent());
+
+        StringBuilder sb = new StringBuilder();
+
+        // header of the file
+        sb.append("# category|subtype|fabric|weight|color|vibe\n");
+
+        // Go through every category in the HashMap
+        for (ArrayList<Clothing> category : clothes.values()) {
+
+            for (Clothing item : category) {
+
+                sb.append(item.getType()).append("|")
+                    .append(item.getSubtype().toUpperCase()).append("|")
+                    .append(item.getFabric()).append("|")
+                    .append(item.getWeight()).append("|")
+                    .append(item.getColor()).append("|")
+                    .append(item.getVibe())
+                    .append("\n");
+            }
+        }
+
+        // write everything
+        // https://www.geeksforgeeks.org/java/java-program-to-read-a-large-text-file-line-by-line/
+        Files.writeString(file, sb.toString(), StandardCharsets.UTF_8);
+    }
+
+    public static Wardrobe loadForUser(String username) throws IOException {
+
+        Path file = getUsersFile(username);
+
+        Wardrobe wardrobe = new Wardrobe();
+
+        // return empty wardrobe if one doesn't exist
+        if (!Files.exists(file)) {
+            return wardrobe;
+        }
+
+        List<String> lines = Files.readAllLines(
+            file, StandardCharsets.UTF_8
+        );
+
+        HashMap<String, ArrayList<Clothing>> loadedClothes =
+            new HashMap<>();
+
+        for (int i = 0; i < lines.size(); i++) {
+
+            String line = lines.get(i);
+
+            if (line.isBlank() || line.startsWith("#")) {
+                continue;
+            }
+
+            String[] fields = line.split("\\|", -1);
+
+            if (fields.length != 6) {
+                throw new IOException(
+                    "Invalid wardrobe data on line " + (i + 1)
+                );
+            }
+
+            try {
+
+                Clothing item = createClothing(fields);
+
+                loadedClothes
+                    .computeIfAbsent(item.getType(), k -> new ArrayList<>())
+                    .add(item);
+
+            }
+            catch (IllegalArgumentException e) {
+
+                throw new IOException(
+                    "Invalid clothing data on line " + (i + 1), e
+                );
+            }
+        }
+
+        wardrobe.clothes.putAll(loadedClothes);
+
+        return wardrobe;
+    }
+                
     public static void main(String[] args){
+        
         
     } 
 

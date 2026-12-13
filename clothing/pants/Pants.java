@@ -26,6 +26,12 @@ public class Pants extends Clothing{
     }
 
     @Override
+    public String getSubtype() {
+        String name = pantsType.name().toLowerCase();
+        return name.substring(0, 1).toUpperCase() + name.substring(1);
+    }
+
+    @Override
     public String getType() {
         return "Pants";
     }

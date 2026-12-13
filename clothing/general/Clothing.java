@@ -20,6 +20,8 @@ public abstract class Clothing {
 
     public abstract String getType();
 
+    public abstract String getSubtype();
+
     /**
      * Gets clothing fabric
      * @return clothing fabric

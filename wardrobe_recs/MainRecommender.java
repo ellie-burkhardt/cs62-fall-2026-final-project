@@ -19,6 +19,7 @@ import clothing.socks.SocksType;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import java.io.IOException;
 import java.time.LocalDate;
 
 
@@ -27,6 +28,7 @@ public class MainRecommender {
     private static Wardrobe wardrobe = new Wardrobe();
     private static Scanner newScan = new Scanner(System.in);
     private static Recommender recommender = new Recommender();
+    private static String currUser;
 
      /**
      * Helper function for adding types using enumeration classes
@@ -156,31 +158,37 @@ public class MainRecommender {
 
                 case 0 -> {
                     start = false;
+                    saveCurrentWardrobe();
                     break;
                 }
 
                 case 1 -> {
                     wardrobe.addClothing(enumProtocol(ClothingType.OUTERWEAR));
+                    saveCurrentWardrobe();
                     break;
                 }
 
                 case 2 -> {
                     wardrobe.addClothing(enumProtocol(ClothingType.PANTS));
+                    saveCurrentWardrobe();
                     break;
                 }
 
                 case 3 -> {
                     wardrobe.addClothing(enumProtocol(ClothingType.SHIRT));
+                    saveCurrentWardrobe();
                     break;
                 }
 
                 case 4 -> {
                     wardrobe.addClothing(enumProtocol(ClothingType.SHOES));
+                    saveCurrentWardrobe();
                     break;
                 }
 
                 case 5 -> {
                     wardrobe.addClothing(enumProtocol(ClothingType.SOCKS));
+                    saveCurrentWardrobe();
                     break;
                 }
 
@@ -218,6 +226,7 @@ public class MainRecommender {
                         }
                     }
 
+                    saveCurrentWardrobe();
                     break;
                 }
 
@@ -374,12 +383,58 @@ public class MainRecommender {
         wardrobe.addClothing(sneakers);
         wardrobe.addClothing(socks);
 
+        saveCurrentWardrobe();
+
         System.out.println("Wardrobe successfully populated!");
+    }
+
+    private static void saveCurrentWardrobe() {
+
+        try {
+
+            wardrobe.saveForUser(currUser);
+
+            System.out.println("Wardrobe successfully saved!");
+
+        }
+        catch (IOException e) {
+
+            System.out.println(
+                "Error saving wardrobe: " + e.getMessage()
+            );
+        }
     }
 
     public static void main(String[] args){
 
-        pick(); 
+        System.out.println("Welcome to the Wardrobe Recommender!");
+
+        System.out.print("Enter your username: ");
+
+        currUser = newScan.nextLine().trim();
+
+        try {
+
+            wardrobe = Wardrobe.loadForUser(currUser);
+
+            System.out.println(
+                "\nWelcome, " + currUser + "!"
+            );
+
+            System.out.println(
+                "Your wardrobe currently contains "
+                + wardrobe.getTotalClothing() + " items."
+            );
+
+            pick();
+
+        }
+        catch (IOException | IllegalArgumentException e) {
+
+            System.out.println(
+                "Could not load your wardrobe: " + e.getMessage()
+            );
+        }
 
     }
 }
