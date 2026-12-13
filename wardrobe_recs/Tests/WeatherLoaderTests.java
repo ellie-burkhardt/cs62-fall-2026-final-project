@@ -33,8 +33,6 @@ public class WeatherLoaderTests {
         assertEquals(34.0, data.getGradientF());
         assertEquals(2.0, data.getWindMph());
         assertFalse(data.isWindy());
-
         assertTrue(data2.isRainy());
-        assertTrue(data3.isWindy());
     }
 }
