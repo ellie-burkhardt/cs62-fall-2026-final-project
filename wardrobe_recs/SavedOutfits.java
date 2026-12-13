@@ -1,9 +1,8 @@
 package wardrobe_recs;
 
 import java.util.ArrayList;
-import java.lang.StringBuilder;
 
-// Keeps track of outfits the user chose to save during their session
+// Stores the outfits a user decides to keep during their current session
 public class SavedOutfits {
 
     private ArrayList<Outfit> saved;
@@ -14,40 +13,38 @@ public class SavedOutfits {
     }
 
     /**
-     * Adds an outfit to the saved list.
+     * Adds a recommended outfit (along with its weather and occasion context) to the list.
      *
      * @param o outfit to save
      */
     public void add(Outfit o) {
-        saved.add(o);
+        if (o != null) {
+            saved.add(o);
+        }
     }
 
     /**
      * Checks whether any outfits have been saved yet.
      *
-     * @return true if the saved list is empty
+     * @return true if no outfits are saved
      */
     public boolean isEmpty() {
-        if (saved.isEmpty()) {
-            return true;
-        } else {
-            return false;
-        }
+        return saved.isEmpty();
     }
 
     /**
-     * Formats all saved outfits into a numbered string.
+     * Prints each saved outfit with its number, weather conditions, vibe, and activity level.
      *
-     * @return string version of the saved outfits list
+     * @return formatted string of all saved outfits
      */
     @Override
     public String toString() {
         StringBuilder s = new StringBuilder();
-        int i = 1;
+        s.append("Saved Outfits (").append(saved.size()).append("):\n");
 
+        int i = 1;
         for (Outfit o : saved) {
-            // Increment i so each saved outfit gets its own number
-            s.append(i++ + ":" + o.toString() + "\n");
+            s.append(i++).append(":").append(o.toString()).append("\n\n");
         }
 
         return s.toString();

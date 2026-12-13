@@ -40,6 +40,7 @@ public class Recommender {
             return null;
         }
 
+        // Split the wardrobe into separate lists by clothing category
         outerlist = w.getClothing("Outerwear");
         pantslist = w.getClothing("Pants");
         shirtlist = w.getClothing("Shirt");
@@ -72,8 +73,9 @@ public class Recommender {
             return null;
         }
 
+        // Save the weather, vibe, and activity level inside the outfit so the user sees why it was picked
         Outfit returnedOutfit = new Outfit(
-                outerwear, pants, shirt, shoes, socks, wd
+                outerwear, pants, shirt, shoes, socks, wd, v, a
         );
 
         return returnedOutfit;
@@ -104,6 +106,7 @@ public class Recommender {
 
         for (Clothing clothing : clothingList) {
 
+            // Skip anything that isn't the requested clothing type
             if (!clothingType.isInstance(clothing)) {
                 continue;
             }
@@ -137,6 +140,7 @@ public class Recommender {
 
         double high = weather.getHighF();
 
+        // Score garment weight against the day's high temperature
         switch (item.getWeight()) {
 
             case LIGHTWEIGHT -> {
@@ -161,10 +165,12 @@ public class Recommender {
             }
         }
 
+        // Reward items matching the user's planned activity level and vibe
         if (item.getActivityLevel() == level) { score += 2; }
 
         if (item.getVibe() == vibe) { score += 2; }
 
+        // Add category- and fabric-specific weather suitability points
         score += calculateWeatherScore(item, weather);
 
         return score;
@@ -202,6 +208,7 @@ public class Recommender {
         return 0;
     }
 
+    // Scores how well a fabric handles the day's temperature and rain
     public static int calculateFabricWeatherScore(Fabric fabric, WeatherData weather) {
 
         int score = 0;
@@ -236,6 +243,7 @@ public class Recommender {
             case POLYESTER -> {
                 if (high >= 65 && high <= 85) score += 2;
 
+                // Polyester dries quickly in wet weather
                 if (rain >= 0.5) score += 1;
             }
 
@@ -249,6 +257,7 @@ public class Recommender {
                 if (high >= 50 && high <= 70) score += 2;
                 else if (high > 80) score -= 3;
 
+                // Penalize leather in the rain so it doesn't get damaged
                 if (rain >= 0.5) score -= 3;
             }
         }
@@ -340,6 +349,7 @@ public class Recommender {
                 else if (high >= 60) { score -= 1; }
                 else if (high < 60) { score -= 3; }
 
+                // Factor in cold lows and heavy rain
                 if (low < 45) { score -= 3; }
                 if (rain >= 5) { score -= 2; }
             }
