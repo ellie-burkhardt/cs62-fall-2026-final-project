@@ -33,7 +33,7 @@ public class Outfit {
         this.activityLevel = activityLevel;
     }
 
-    // Overloaded constructor kept for backwards compatibility
+    // Constructor for unknown vibe and activity level
     public Outfit(Outerwear o, Pants p, Shirt s1, Shoes s2, Socks s3, WeatherData data) {
         this(o, p, s1, s2, s3, data, null, null);
     }
