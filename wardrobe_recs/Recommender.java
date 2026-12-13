@@ -34,13 +34,13 @@ public class Recommender {
     private ArrayList<Clothing> shoeslist;
     private ArrayList<Clothing> sockslist;
 
-    public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, Wardrobe w){
+    public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, ActivityLevel a, Wardrobe w) {
 
         //List<WeatherData> Weather_Data = wl.loadFromFile("data/processed/claremont_weather_data.txt");
 
         WeatherData wd = wl.getData(date);
 
-        if (wd == null){
+        if (wd == null) {
             return null;
         }
 
@@ -51,16 +51,26 @@ public class Recommender {
         shirtlist = w.getClothing("Shirt");
         shoeslist = w.getClothing("Shoe");
         sockslist = w.getClothing("Sock");
-        
-        Outerwear outerwear = findBestMatch(outerlist, Outerwear.class, wd, v, null);
-        
-        Pants pants = findBestMatch(pantslist, Pants.class, wd, v, null);
-        
-        Shirt shirt = findBestMatch(shirtlist, Shirt.class, wd, v, null);
-        
-        Shoes shoes = findBestMatch(shoeslist, Shoes.class, wd, v, null);
 
-        Socks socks = findBestMatch(sockslist, Socks.class, wd, v, null);
+        Outerwear outerwear = findBestMatch(
+            outerlist, Outerwear.class, wd, v, null, a
+        );
+
+        Pants pants = findBestMatch(
+            pantslist, Pants.class, wd, v, null, a
+        );
+
+        Shirt shirt = findBestMatch(
+            shirtlist, Shirt.class, wd, v, null, a
+        );
+
+        Shoes shoes = findBestMatch(
+            shoeslist, Shoes.class, wd, v, null, a
+        );
+
+        Socks socks = findBestMatch(
+            sockslist, Socks.class, wd, v, null, a
+        );
 
         // TODO: write code so this doesn't happen
         // Make sure every clothing category has an available match
@@ -70,11 +80,11 @@ public class Recommender {
         }
 
         // Create and return the outfit
-        Outfit returnedOutfit = new Outfit(outerwear, pants, shirt, shoes, socks, wd);
-
+        Outfit returnedOutfit = new Outfit(
+            outerwear, pants, shirt, shoes, socks, wd
+        );
 
         return returnedOutfit;
-
     }
 
     /**
@@ -89,22 +99,29 @@ public class Recommender {
      * @param color
      * @return
      */
-    public static <generalObj extends Clothing> generalObj findBestMatch(ArrayList<Clothing> clothingList, Class<generalObj> clothingType, WeatherData weather, Vibe vibe, Color color, ActivityLevel level){
-        
+    public static <generalObj extends Clothing> generalObj findBestMatch(
+        ArrayList<Clothing> clothingList,
+        Class<generalObj> clothingType,
+        WeatherData weather,
+        Vibe vibe,
+        Color color,
+        ActivityLevel level
+    ) {
+
         // Initialize generalObj
-        generalObj bestMatch = null; 
-        int highestScore = Integer.MIN_VALUE; 
+        generalObj bestMatch = null;
+        int highestScore = Integer.MIN_VALUE;
 
         for (Clothing clothing : clothingList) {
 
-             // Only consider the actual clothing category
+            // Only consider the actual clothing category
             if (!clothingType.isInstance(clothing)) {
                 continue;
             }
 
             generalObj item = clothingType.cast(clothing);
 
-            int score = calculateScore(item, weather, vibe, color);
+            int score = calculateScore(item, weather, vibe, color, level);
 
             if (score > highestScore) {
                 highestScore = score;
@@ -114,7 +131,6 @@ public class Recommender {
 
         return bestMatch;
         
-
     }
 
     /**
@@ -339,6 +355,7 @@ public class Recommender {
 
         double high = weather.getHighF();
         double low = weather.getLowF();
+        double rain = weather.getPrecipitationMm();
 
         switch (pants.getPantsType()){
             

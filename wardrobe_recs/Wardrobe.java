@@ -56,31 +56,36 @@ public class Wardrobe {
         Color color = Color.valueOf(fields[4].trim());
         Vibe vibe = Vibe.valueOf(fields[5].trim());
 
+        ActivityLevel activityLevel = ActivityLevel.MEDIUM;
+
+        if (fields.length > 6) {
+            activityLevel = ActivityLevel.valueOf(fields[6].trim());
+        }
+
         return switch (category) {
 
             case "outerwear" -> new Outerwear(
-                OuterwearType.valueOf(subtype),
-                fabric, weight, color, vibe
+                OuterwearType.valueOf(subtype),fabric, weight, color, vibe, activityLevel
             );
 
             case "pants" -> new Pants(
                 PantsType.valueOf(subtype),
-                fabric, weight, color, vibe
+                fabric, weight, color, vibe, activityLevel
             );
 
             case "shirt", "shirts" -> new Shirt(
                 ShirtType.valueOf(subtype),
-                fabric, weight, color, vibe
+                fabric, weight, color, vibe, activityLevel
             );
 
             case "shoe", "shoes" -> new Shoes(
                 ShoeType.valueOf(subtype),
-                fabric, weight, color, vibe
+                fabric, weight, color, vibe, activityLevel
             );
 
             case "sock", "socks" -> new Socks(
                 SocksType.valueOf(subtype),
-                fabric, weight, color, vibe
+                fabric, weight, color, vibe, activityLevel
             );
 
             default -> throw new IllegalArgumentException(
