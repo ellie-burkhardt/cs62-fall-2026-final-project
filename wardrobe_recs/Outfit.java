@@ -45,19 +45,15 @@ public class Outfit {
         return socks; 
     }
 
-    public WeatherData getWeatherForOutfit() {
-        return dayData;
+    @Override
+    public String toString() {
+        return "\nYour Outfit: \n" +
+                "   Outerwear: " + outer + "\n" +
+                "   Top: " + shirt + "\n" +
+                "   Bottoms: " + pants + "\n" +
+                "   Shoes: " + shoes + "\n" +
+                "   Socks: " + socks;
     }
 
-    @Override 
-    public String toString() {
-        return "\n Outerwear:" + outer + 
-                "\n Shirt:" + shirt + 
-                "\n Pants:" + pants + 
-                "\n Socks:" + socks + 
-                "\n Shoes:" + shoes + 
-                "\n Weather for the Day:" + dayData.toString();
-            
-    }
 
 }

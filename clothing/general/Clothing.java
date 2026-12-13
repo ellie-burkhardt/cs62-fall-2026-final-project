@@ -24,6 +24,8 @@ public abstract class Clothing {
 
     public abstract String getType();
 
+    public abstract String getSubtype();
+
     /**
      * Gets clothing fabric
      * @return clothing fabric
@@ -79,6 +81,14 @@ public abstract class Clothing {
 
     public void setVibe(Vibe vibe) {
         this.vibe = vibe;
+    }
+
+    @Override
+    public String toString() {
+        return color + " " + getType()
+                + " | " + fabric
+                + " | " + weight
+                + " | Vibe: " + vibe;
     }
 
     public void setActivityLevel (ActivityLevel level){

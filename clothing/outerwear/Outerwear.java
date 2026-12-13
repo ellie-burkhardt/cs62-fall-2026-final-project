@@ -27,9 +27,16 @@ public class Outerwear extends Clothing{
     }
 
     @Override
+    public String getSubtype() {
+        String name = outerwearType.name().toLowerCase();
+        return name.substring(0, 1).toUpperCase() + name.substring(1);
+    }
+
+    @Override
     public String getType() {
         return "Outerwear";
     }
+
 
 
     public static void main(String[] args){

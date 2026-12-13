@@ -26,10 +26,18 @@ public class Socks extends Clothing{
     }
 
     @Override
+    public String getSubtype() {
+        String name = socksType.name().toLowerCase();
+        return name.substring(0, 1).toUpperCase() + name.substring(1);
+    }
+
+    @Override
     public String getType() {
         return "Sock";
     }
-     public static void main(String[] args){
+
+    
+    public static void main(String[] args){
         Fabric fabric = Fabric.COTTON;
         Vibe vibe = Vibe.FORMAL;
         Weight weight = Weight.HEAVYWEIGHT;
@@ -43,6 +51,6 @@ public class Socks extends Clothing{
         System.out.println(newpiece.getFabric());
         System.out.println(newpiece.getVibe());
         System.out.println(newpiece.getWeight());
-        System.out.println(newpiece.getActivityLevel());
-}
+
+    }
 }
