@@ -8,7 +8,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class WeatherLoader{
+// Loads weather records from disk and indexes complete entries by date
+public class WeatherLoader {
 
     private final HashMap<LocalDate, WeatherData> readings;
 
@@ -17,9 +18,10 @@ public class WeatherLoader{
     }
 
     /**
-     * 
-     * @param filePath
-     * @return WeatherData parsed into a List of WeatherData objects
+     * Parses weather rows from the given file and skips incomplete or invalid lines.
+     *
+     * @param filePath path to the weather data file
+     * @return map of dates to complete WeatherData records
      */
     public HashMap<LocalDate, WeatherData> loadFromFile(String filePath) {
 
@@ -37,13 +39,12 @@ public class WeatherLoader{
 
         try {
             lines = Files.readAllLines(path);
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             System.out.println("Could not read weather file: " + e.getMessage());
             return readings;
         }
 
-        // parse the rows and skip the header :)
+        // Skip header row
         for (int i = 1; i < lines.size(); i++) {
 
             String line = lines.get(i);
@@ -61,7 +62,7 @@ public class WeatherLoader{
                     continue;
                 }
 
-                // check the unavailable weather stuff
+                // Skip rows containing missing ("NA") values
                 boolean hasNA = false;
 
                 for (int j = 1; j < 7; j++) {
@@ -77,56 +78,46 @@ public class WeatherLoader{
                 }
 
                 WeatherData weather = new WeatherData(
-                    LocalDate.parse(p[0]),
-                    Double.parseDouble(p[1]),
-                    Double.parseDouble(p[2]),
-                    Double.parseDouble(p[3]),
-                    Double.parseDouble(p[4]),
-                    Double.parseDouble(p[5]),
-                    Double.parseDouble(p[6])
+                        LocalDate.parse(p[0]),
+                        Double.parseDouble(p[1]),
+                        Double.parseDouble(p[2]),
+                        Double.parseDouble(p[3]),
+                        Double.parseDouble(p[4]),
+                        Double.parseDouble(p[5]),
+                        Double.parseDouble(p[6])
                 );
 
                 readings.put(weather.getDate(), weather);
 
-            }
-            catch (NumberFormatException | NullPointerException e) {
-                // skip rows with bad numerical values
+            } catch (NumberFormatException | NullPointerException e) {
                 try {
                     unavailableDates.add(LocalDate.parse(p[0]));
-                }
-                catch (Exception ignored) {
-                    // ignore rows with invalid dates
+                } catch (Exception ignored) {
+                    // Skip rows with unparseable dates
                 }
             }
         }
 
         if (unavailableDates.isEmpty()) {
             System.out.println("All weather dates have complete data!");
-        }
-        else {
+        } else {
             System.out.println("The following dates contain incomplete data:\n");
 
             for (LocalDate date : unavailableDates) {
-                System.out.println("  - " + date);
+                System.out.println(" - " + date);
             }
         }
 
         return readings;
     }
 
-
     /**
-     * 
-     * @param date
-     * @return WeatherData object for the given data
+     * Returns weather data for a date, or null if missing/incomplete.
+     *
+     * @param date target date
+     * @return WeatherData for the date, or null
      */
-    public WeatherData getData(LocalDate date){
-
+    public WeatherData getData(LocalDate date) {
         return readings.get(date);
-
     }
-
-   
 }
-
-

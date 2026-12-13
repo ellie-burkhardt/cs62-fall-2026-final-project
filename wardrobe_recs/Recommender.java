@@ -1,13 +1,10 @@
 /**
- * Note that the values for the tempurature range were made using generative AI. 
- * ChatGPT was prompted to give a table of appropriate tempurature ranges for each 
+ * Note that the values for the tempurature range were made using generative AI.
+ * ChatGPT was prompted to give a table of appropriate temperature ranges for each
  * clothing type. Then, I wrote SO MANY if-else statements. I am now at the point
- * where I never want to se an if-else statement ever again in my life. 
- * 
- * -- Ellie
- * 
+ * where I never want to see an if-else statement ever again in my life.
  *
- * 
+ * -- Ellie
  */
 
 package wardrobe_recs;
@@ -25,7 +22,7 @@ import clothing.shoes.*;
 import clothing.socks.*;
 import clothing.general.ActivityLevel;
 
-
+// Scores wardrobe candidates by temperature, rain, fabric, vibe, and activity level
 public class Recommender {
 
     private ArrayList<Clothing> outerlist;
@@ -34,9 +31,8 @@ public class Recommender {
     private ArrayList<Clothing> shoeslist;
     private ArrayList<Clothing> sockslist;
 
+    // Selects one best-scoring item per category for the given date and preferences
     public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, ActivityLevel a, Wardrobe w) {
-
-        //List<WeatherData> Weather_Data = wl.loadFromFile("data/processed/claremont_weather_data.txt");
 
         WeatherData wd = wl.getData(date);
 
@@ -44,8 +40,7 @@ public class Recommender {
             return null;
         }
 
-        // store each type of clothes in their own list\
-
+        // Split the wardrobe into separate lists by clothing category
         outerlist = w.getClothing("Outerwear");
         pantslist = w.getClothing("Pants");
         shirtlist = w.getClothing("Shirt");
@@ -53,68 +48,65 @@ public class Recommender {
         sockslist = w.getClothing("Sock");
 
         Outerwear outerwear = findBestMatch(
-            outerlist, Outerwear.class, wd, v, null, a
+                outerlist, Outerwear.class, wd, v, null, a
         );
 
         Pants pants = findBestMatch(
-            pantslist, Pants.class, wd, v, null, a
+                pantslist, Pants.class, wd, v, null, a
         );
 
         Shirt shirt = findBestMatch(
-            shirtlist, Shirt.class, wd, v, null, a
+                shirtlist, Shirt.class, wd, v, null, a
         );
 
         Shoes shoes = findBestMatch(
-            shoeslist, Shoes.class, wd, v, null, a
+                shoeslist, Shoes.class, wd, v, null, a
         );
 
         Socks socks = findBestMatch(
-            sockslist, Socks.class, wd, v, null, a
+                sockslist, Socks.class, wd, v, null, a
         );
 
-        // TODO: write code so this doesn't happen
-        // Make sure every clothing category has an available match
+        // Require a match in every category to form a complete outfit
         if (outerwear == null || pants == null || shirt == null ||
-            shoes == null || socks == null) {
+                shoes == null || socks == null) {
             return null;
         }
 
-        // Create and return the outfit
+        // Save the weather, vibe, and activity level inside the outfit so the user sees why it was picked
         Outfit returnedOutfit = new Outfit(
-            outerwear, pants, shirt, shoes, socks, wd
+                outerwear, pants, shirt, shoes, socks, wd, v, a
         );
 
         return returnedOutfit;
     }
 
     /**
-     * Using a score system (oooh fancy) to select the best general clothing object
-     * 
-     * @param <generalObj>
-     * @param clothingList
-     * @param clothingType
-     * @param fabric
-     * @param weight
-     * @param vibe
-     * @param color
-     * @return
+     * Selects the highest-scoring item of a given Clothing subclass.
+     *
+     * @param clothingList items to evaluate
+     * @param clothingType target category class
+     * @param weather day's weather data
+     * @param vibe preferred vibe
+     * @param color optional color filter
+     * @param level expected activity level
+     * @return best-matching item, or null if none match
      */
     public static <generalObj extends Clothing> generalObj findBestMatch(
-        ArrayList<Clothing> clothingList,
-        Class<generalObj> clothingType,
-        WeatherData weather,
-        Vibe vibe,
-        Color color,
-        ActivityLevel level
+            ArrayList<Clothing> clothingList,
+            Class<generalObj> clothingType,
+            WeatherData weather,
+            Vibe vibe,
+            Color color,
+            ActivityLevel level
     ) {
 
-        // Initialize generalObj
         generalObj bestMatch = null;
         int highestScore = Integer.MIN_VALUE;
 
         for (Clothing clothing : clothingList) {
 
-            // Only consider the actual clothing category
+            // Skip anything that isn't the requested clothing type
             if (!clothingType.isInstance(clothing)) {
                 continue;
             }
@@ -130,18 +122,17 @@ public class Recommender {
         }
 
         return bestMatch;
-        
     }
 
     /**
-     * The actual method to do the fancy calculation of scores
-     * 
-     * @param item
-     * @param fabric
-     * @param weight
-     * @param vibe
-     * @param color
-     * @return
+     * Computes a total suitability score from weight, activity, vibe, and weather.
+     *
+     * @param item item being scored
+     * @param weather day's weather data
+     * @param vibe preferred vibe
+     * @param color optional color preference
+     * @param level expected activity level
+     * @return combined compatibility score
      */
     public static int calculateScore(Clothing item, WeatherData weather, Vibe vibe, Color color, ActivityLevel level) {
 
@@ -149,57 +140,50 @@ public class Recommender {
 
         double high = weather.getHighF();
 
-        // Score clothing weight based on temperature
+        // Score garment weight against the day's high temperature
         switch (item.getWeight()) {
 
             case LIGHTWEIGHT -> {
-                if (high >= 75) {score += 3;}
-                else if (high >= 60) {score += 2;}
-                else if (high >= 50) {score += 1;}
-                else {score -= 2;}
+                if (high >= 75) { score += 3; }
+                else if (high >= 60) { score += 2; }
+                else if (high >= 50) { score += 1; }
+                else { score -= 2; }
             }
 
             case MIDWEIGHT -> {
-                if (high >= 55 && high <= 75) {score += 3;}
-                else if (high >= 45 && high < 55) {score += 2;}
-                else if (high > 75 && high <= 85) {score += 2;}
-                else {score -= 1;}
+                if (high >= 55 && high <= 75) { score += 3; }
+                else if (high >= 45 && high < 55) { score += 2; }
+                else if (high > 75 && high <= 85) { score += 2; }
+                else { score -= 1; }
             }
 
             case HEAVYWEIGHT -> {
-                if (high < 45) {score += 3;}
-                else if (high < 55) {score += 2;}
-                else if (high < 65) {score += 1;}
-                else {score -= 2;}
+                if (high < 45) { score += 3; }
+                else if (high < 55) { score += 2; }
+                else if (high < 65) { score += 1; }
+                else { score -= 2; }
             }
         }
 
-    
+        // Reward items matching the user's planned activity level and vibe
+        if (item.getActivityLevel() == level) { score += 2; }
 
-        // Score activity level
-        if (item.getActivityLevel() == level) {score +=2;}
+        if (item.getVibe() == vibe) { score += 2; }
 
-        // Score vibe
-        if (item.getVibe() == vibe) {score += 2;}
-
-        // Add specific weather suitability score
+        // Add category- and fabric-specific weather suitability points
         score += calculateWeatherScore(item, weather);
 
         return score;
     }
 
-    // Weather scores
-
     /**
-     * General method to calculate the weather score for any object 
-     * 
-     * @param item
-     * @param weather
-     * @return
+     * Dispatches weather scoring to the appropriate category-specific method.
+     *
+     * @param item item to evaluate
+     * @param weather day's weather data
+     * @return weather suitability score
      */
     public static int calculateWeatherScore(Clothing item, WeatherData weather) {
-
-        // documentation for instanceof: https://www.geeksforgeeks.org/java/instanceof-keyword-in-java/
 
         if (item instanceof Pants) {
             return calculatePantsWeatherScore((Pants) item, weather);
@@ -224,12 +208,12 @@ public class Recommender {
         return 0;
     }
 
+    // Scores how well a fabric handles the day's temperature and rain
     public static int calculateFabricWeatherScore(Fabric fabric, WeatherData weather) {
 
         int score = 0;
 
         double high = weather.getHighF();
-
         double rain = weather.getPrecipitationMm();
 
         switch (fabric) {
@@ -259,7 +243,7 @@ public class Recommender {
             case POLYESTER -> {
                 if (high >= 65 && high <= 85) score += 2;
 
-                // remember that polyester dries quickly
+                // Polyester dries quickly in wet weather
                 if (rain >= 0.5) score += 1;
             }
 
@@ -273,7 +257,7 @@ public class Recommender {
                 if (high >= 50 && high <= 70) score += 2;
                 else if (high > 80) score -= 3;
 
-                // leader gets ruined in wet weather
+                // Penalize leather in the rain so it doesn't get damaged
                 if (rain >= 0.5) score -= 3;
             }
         }
@@ -292,55 +276,55 @@ public class Recommender {
         switch (outerwear.getOuterwearType()) {
 
             case JACKET -> {
-                if (high < 50) {score += 4;}
-                else if (high < 65) {score += 3;}
-                else if (high < 75) {score += 1;}
-                else {score -= 3;}
+                if (high < 50) { score += 4; }
+                else if (high < 65) { score += 3; }
+                else if (high < 75) { score += 1; }
+                else { score -= 3; }
 
-                if (low < 40) {score += 1;}
+                if (low < 40) { score += 1; }
             }
 
             case COAT -> {
-                if (high < 40) {score += 4;}
-                else if (high < 55) {score += 3;}
-                else if (high < 65) {score += 1;}
-                else {score -= 3;}
+                if (high < 40) { score += 4; }
+                else if (high < 55) { score += 3; }
+                else if (high < 65) { score += 1; }
+                else { score -= 3; }
 
-                if (low < 35) {score += 1;}
+                if (low < 35) { score += 1; }
             }
 
             case RAINCOAT -> {
-                if (rain >= 5) {score += 4;}
-                else if (rain >= 2) {score += 3;}
-                else if (rain >= 0.5) {score += 2;}
-                else {score -= 2;}
+                if (rain >= 5) { score += 4; }
+                else if (rain >= 2) { score += 3; }
+                else if (rain >= 0.5) { score += 2; }
+                else { score -= 2; }
 
-                if (high > 80) {score -= 2;}
+                if (high > 80) { score -= 2; }
             }
 
             case WINDBREAKER -> {
-                if (high >= 50 && high <= 70) {score += 4;}
-                else if (high >= 40 && high < 50) {score += 2;}
-                else if (high > 70 && high <= 80) {score += 1;}
-                else if (high > 80) {score -= 3;}
+                if (high >= 50 && high <= 70) { score += 4; }
+                else if (high >= 40 && high < 50) { score += 2; }
+                else if (high > 70 && high <= 80) { score += 1; }
+                else if (high > 80) { score -= 3; }
 
-                if (low < 45) {score += 1;}
+                if (low < 45) { score += 1; }
             }
 
             case SWEATER -> {
-                if (high < 50) {score += 4;}
-                else if (high < 60) {score += 3;}
-                else if (high < 70) {score += 2;}
-                else if (high < 80) {score -= 1;}
-                else {score -= 3;}
+                if (high < 50) { score += 4; }
+                else if (high < 60) { score += 3; }
+                else if (high < 70) { score += 2; }
+                else if (high < 80) { score -= 1; }
+                else { score -= 3; }
             }
 
             case VEST -> {
-                if (high >= 45 && high <= 60) {score += 4;}
-                else if (high > 60 && high <= 70) {score += 2;}
-                else if (high >= 35 && high < 45) {score += 2;}
-                else if (high > 70) {score -= 2;}
-                else {score -= 1;}
+                if (high >= 45 && high <= 60) { score += 4; }
+                else if (high > 60 && high <= 70) { score += 2; }
+                else if (high >= 35 && high < 45) { score += 2; }
+                else if (high > 70) { score -= 2; }
+                else { score -= 1; }
             }
         }
 
@@ -349,78 +333,69 @@ public class Recommender {
         return score;
     }
 
-    public static int calculatePantsWeatherScore(Pants pants, WeatherData weather){
+    public static int calculatePantsWeatherScore(Pants pants, WeatherData weather) {
 
-        int score = 0; 
+        int score = 0;
 
         double high = weather.getHighF();
         double low = weather.getLowF();
         double rain = weather.getPrecipitationMm();
 
-        switch (pants.getPantsType()){
-            
-            case SHORTS -> {
-                // calculate for high 
-                if (high >= 80) {score += 4;}
-                else if (high >= 70) {score += 2;}
-                else if (high >= 60) {score -= 1;}
-                else if (high < 60) {score -= 3;}
+        switch (pants.getPantsType()) {
 
-                // also look at low bc shorts are bad in cold
-                if (low < 45) {score -= 3;}
-                if (rain >= 5) {score -= 2;}
+            case SHORTS -> {
+                if (high >= 80) { score += 4; }
+                else if (high >= 70) { score += 2; }
+                else if (high >= 60) { score -= 1; }
+                else if (high < 60) { score -= 3; }
+
+                // Factor in cold lows and heavy rain
+                if (low < 45) { score -= 3; }
+                if (rain >= 5) { score -= 2; }
             }
 
             case SWEATPANTS -> {
-                // calculate for high
-                if (high < 55) {score += 4;}
-                else if (high < 65) {score += 3;}
-                else if (high < 75) {score += 1;}
-                else {score -= 3;}
-
-                // we don't look at low bc sweatpants are good in cold
+                if (high < 55) { score += 4; }
+                else if (high < 65) { score += 3; }
+                else if (high < 75) { score += 1; }
+                else { score -= 3; }
             }
 
             case JEANS -> {
-                // calculate for high only
-                if (high >= 60 && high <= 75) {score += 4;}
-                else if (high < 60) {score += 2;}
-                else {score -= 2;}
+                if (high >= 60 && high <= 75) { score += 4; }
+                else if (high < 60) { score += 2; }
+                else { score -= 2; }
             }
 
             case DRESS_PANTS -> {
-                if (high >= 60 && high <= 75) {score += 4;}
-                else if (high >= 50 && high < 60) {score += 2;}
-                else if (high > 75) {score -= 2;}
+                if (high >= 60 && high <= 75) { score += 4; }
+                else if (high >= 50 && high < 60) { score += 2; }
+                else if (high > 75) { score -= 2; }
             }
 
             case KHAKIS -> {
-                if (high >= 60 && high <= 75) {score += 4;}
-                else if (high >= 50 && high < 60) {score += 2;}
-                else if (high > 75) {score -= 2;}
+                if (high >= 60 && high <= 75) { score += 4; }
+                else if (high >= 50 && high < 60) { score += 2; }
+                else if (high > 75) { score -= 2; }
             }
 
             case LEGGINGS -> {
-                // leggins go a little colder than pants
-                if (high >= 55 && high <= 70) {score += 4;}
-                else if (high < 55) {score += 2;}
-                else if (high > 70) {score -= 2;}
+                if (high >= 55 && high <= 70) { score += 4; }
+                else if (high < 55) { score += 2; }
+                else if (high > 70) { score -= 2; }
             }
 
             case SKIRTS -> {
-                // same scoring as shorts
-                if (high >= 80) {score += 4;}
-                else if (high >= 70) {score += 2;}
-                else if (high >= 60) {score -= 1;}
-                else if (high < 60) {score -= 3;}
+                if (high >= 80) { score += 4; }
+                else if (high >= 70) { score += 2; }
+                else if (high >= 60) { score -= 1; }
+                else if (high < 60) { score -= 3; }
 
-                if (low < 45) {score -= 3;}
-                if (rain >= 5) {score -= 2;}
+                if (low < 45) { score -= 3; }
+                if (rain >= 5) { score -= 2; }
             }
-
         }
 
-        // Add fabric weather score
         score += calculateFabricWeatherScore(pants.getFabric(), weather);
 
         return score;
@@ -431,68 +406,67 @@ public class Recommender {
         int score = 0;
 
         double high = weather.getHighF();
-        double low = weather.getLowF();        
+        double low = weather.getLowF();
 
         switch (shirt.getShirtType()) {
 
             case TSHIRT -> {
-                if (high >= 70 && high <= 85) {score += 4;}
-                else if (high >= 60 && high < 70) {score += 2;}
-                else if (high > 85) {score += 1;}
-                else {score -= 3;}
+                if (high >= 70 && high <= 85) { score += 4; }
+                else if (high >= 60 && high < 70) { score += 2; }
+                else if (high > 85) { score += 1; }
+                else { score -= 3; }
 
-                if (low < 45) {score -= 2;}
+                if (low < 45) { score -= 2; }
             }
 
             case POLO -> {
-                if (high >= 65 && high <= 80) {score += 4;}
-                else if (high >= 55 && high < 65) {score += 2;}
-                else if (high > 80 && high <= 90) {score += 1;}
-                else if (high > 90) {score -= 2;}
-                else {score -= 3;}
+                if (high >= 65 && high <= 80) { score += 4; }
+                else if (high >= 55 && high < 65) { score += 2; }
+                else if (high > 80 && high <= 90) { score += 1; }
+                else if (high > 90) { score -= 2; }
+                else { score -= 3; }
             }
 
             case BUTTON_UP -> {
-                if (high >= 60 && high <= 75) {score += 4;}
-                else if (high >= 50 && high < 60) {score += 2;}
-                else if (high > 75 && high <= 85) {score += 1;}
-                else if (high > 85) {score -= 2;}
-                else {score -= 2;}
+                if (high >= 60 && high <= 75) { score += 4; }
+                else if (high >= 50 && high < 60) { score += 2; }
+                else if (high > 75 && high <= 85) { score += 1; }
+                else if (high > 85) { score -= 2; }
+                else { score -= 2; }
             }
 
             case TANK_TOP -> {
-                if (high >= 85) {score += 4;}
-                else if (high >= 75) {score += 3;}
-                else if (high >= 65) {score += 1;}
-                else {score -= 4;}
+                if (high >= 85) { score += 4; }
+                else if (high >= 75) { score += 3; }
+                else if (high >= 65) { score += 1; }
+                else { score -= 4; }
 
-                if (low < 55) {score -= 2;}
+                if (low < 55) { score -= 2; }
             }
 
             case SWEATER -> {
-                if (high < 45) {score += 4;}
-                else if (high < 55) {score += 3;}
-                else if (high < 65) {score += 2;}
-                else if (high < 75) {score -= 1;}
-                else {score -= 3;}
+                if (high < 45) { score += 4; }
+                else if (high < 55) { score += 3; }
+                else if (high < 65) { score += 2; }
+                else if (high < 75) { score -= 1; }
+                else { score -= 3; }
             }
 
             case HOODIE -> {
-                if (high < 50) {score += 4;}
-                else if (high < 60) {score += 3;}
-                else if (high < 70) {score += 2;}
-                else if (high < 80) {score -= 1;}
-                else {score -= 3;}
+                if (high < 50) { score += 4; }
+                else if (high < 60) { score += 3; }
+                else if (high < 70) { score += 2; }
+                else if (high < 80) { score -= 1; }
+                else { score -= 3; }
 
-                if (low < 40) {score += 1;}
+                if (low < 40) { score += 1; }
             }
         }
 
-    // Add fabric weather score
-    score += calculateFabricWeatherScore(shirt.getFabric(), weather);
+        score += calculateFabricWeatherScore(shirt.getFabric(), weather);
 
-    return score;
-}
+        return score;
+    }
 
     public static int calculateShoeWeatherScore(Shoes shoes, WeatherData weather) {
 
@@ -500,129 +474,127 @@ public class Recommender {
 
         double high = weather.getHighF();
         double low = weather.getLowF();
-        double rain = weather.getPrecipitationMm();        
+        double rain = weather.getPrecipitationMm();
 
         switch (shoes.getShoeType()) {
 
             case SNEAKERS -> {
-                if (high >= 55 && high <= 80) {score += 4;}
-                else if (high >= 40 && high < 55) {score += 2;}
-                else if (high > 80 && high <= 90) {score += 2;}
-                else if (high > 90) {score -= 1;}
-                else {score -= 2;}
+                if (high >= 55 && high <= 80) { score += 4; }
+                else if (high >= 40 && high < 55) { score += 2; }
+                else if (high > 80 && high <= 90) { score += 2; }
+                else if (high > 90) { score -= 1; }
+                else { score -= 2; }
 
-                if (rain >= 5) {score -= 2;}
+                if (rain >= 5) { score -= 2; }
             }
 
             case BOOTS -> {
-                if (high < 45) {score += 4;}
-                else if (high < 60) {score += 3;}
-                else if (high < 70) {score += 1;}
-                else {score -= 2;}
+                if (high < 45) { score += 4; }
+                else if (high < 60) { score += 3; }
+                else if (high < 70) { score += 1; }
+                else { score -= 2; }
 
-                if (rain >= 5) {score += 1;}
+                if (rain >= 5) { score += 1; }
             }
 
             case SANDALS -> {
-                if (high >= 80) {score += 4;}
-                else if (high >= 70) {score += 3;}
-                else if (high >= 60) {score += 1;}
-                else {score -= 4;}
+                if (high >= 80) { score += 4; }
+                else if (high >= 70) { score += 3; }
+                else if (high >= 60) { score += 1; }
+                else { score -= 4; }
 
-                if (rain >= 5) {score -= 2;}
-                if (low < 50) {score -= 2;}
+                if (rain >= 5) { score -= 2; }
+                if (low < 50) { score -= 2; }
             }
 
             case DRESS_SHOES -> {
-                if (high >= 55 && high <= 75) {score += 4;}
-                else if (high >= 45 && high < 55) {score += 2;}
-                else if (high > 75 && high <= 85) {score += 1;}
-                else if (high > 85) {score -= 2;}
-                else {score -= 2;}
+                if (high >= 55 && high <= 75) { score += 4; }
+                else if (high >= 45 && high < 55) { score += 2; }
+                else if (high > 75 && high <= 85) { score += 1; }
+                else if (high > 85) { score -= 2; }
+                else { score -= 2; }
 
-                if (rain >= 5) {score -= 2;}
+                if (rain >= 5) { score -= 2; }
             }
 
             case RUNNING_SHOES -> {
-                if (high >= 50 && high <= 75) {score += 4;}
-                else if (high >= 40 && high < 50) {score += 2;}
-                else if (high > 75 && high <= 90) {score += 2;}
-                else if (high > 90) {score -= 1;}
-                else {score -= 2;}
+                if (high >= 50 && high <= 75) { score += 4; }
+                else if (high >= 40 && high < 50) { score += 2; }
+                else if (high > 75 && high <= 90) { score += 2; }
+                else if (high > 90) { score -= 1; }
+                else { score -= 2; }
 
-                if (rain >= 5) {score -= 2;}
+                if (rain >= 5) { score -= 2; }
             }
 
             case LOAFERS -> {
-                if (high >= 60 && high <= 80) {score += 4;}
-                else if (high >= 50 && high < 60) {score += 2;}
-                else if (high > 80 && high <= 90) {score += 1;}
-                else if (high > 90) {score -= 2;}
-                else {score -= 2;}
+                if (high >= 60 && high <= 80) { score += 4; }
+                else if (high >= 50 && high < 60) { score += 2; }
+                else if (high > 80 && high <= 90) { score += 1; }
+                else if (high > 90) { score -= 2; }
+                else { score -= 2; }
 
-                if (rain >= 5) {score -= 2;}
+                if (rain >= 5) { score -= 2; }
             }
         }
 
-        // Add fabric weather score
         score += calculateFabricWeatherScore(shoes.getFabric(), weather);
 
         return score;
     }
-    
+
     public static int calculateSocksWeatherScore(Socks socks, WeatherData weather) {
 
         int score = 0;
 
         double high = weather.getHighF();
-        double low = weather.getLowF();       
+        double low = weather.getLowF();
 
         switch (socks.getSocksType()) {
 
             case ANKLE -> {
-                if (high >= 65 && high <= 85) {score += 4;}
-                else if (high >= 55 && high < 65) {score += 2;}
-                else if (high > 85) {score += 1;}
-                else {score -= 2;}
+                if (high >= 65 && high <= 85) { score += 4; }
+                else if (high >= 55 && high < 65) { score += 2; }
+                else if (high > 85) { score += 1; }
+                else { score -= 2; }
 
-                if (low < 45) {score -= 2;}
+                if (low < 45) { score -= 2; }
             }
 
             case CREW -> {
-                if (high >= 45 && high <= 70) {score += 4;}
-                else if (high > 70 && high <= 80) {score += 2;}
-                else if (high > 80) {score -= 2;}
-                else {score += 1;}
+                if (high >= 45 && high <= 70) { score += 4; }
+                else if (high > 70 && high <= 80) { score += 2; }
+                else if (high > 80) { score -= 2; }
+                else { score += 1; }
 
-                if (low < 40) {score += 1;}
+                if (low < 40) { score += 1; }
             }
 
             case KNEE_HIGH -> {
-                if (high < 55) {score += 4;}
-                else if (high < 65) {score += 3;}
-                else if (high < 75) {score += 1;}
-                else {score -= 3;}
+                if (high < 55) { score += 4; }
+                else if (high < 65) { score += 3; }
+                else if (high < 75) { score += 1; }
+                else { score -= 3; }
             }
 
             case NO_SHOW -> {
-                if (high >= 70 && high <= 90) {score += 4;}
-                else if (high >= 60 && high < 70) {score += 2;}
-                else if (high > 90) {score += 1;}
-                else {score -= 3;}
+                if (high >= 70 && high <= 90) { score += 4; }
+                else if (high >= 60 && high < 70) { score += 2; }
+                else if (high > 90) { score += 1; }
+                else { score -= 3; }
 
-                if (low < 50) {score -= 2;}
+                if (low < 50) { score -= 2; }
             }
 
             case COMPRESSION -> {
-                if (high >= 50 && high <= 80) {score += 3;}
-                else if (high >= 40 && high < 50) {score += 2;}
-                else if (high > 80 && high <= 90) {score += 1;}
-                else if (high > 90) {score -= 2;}
-                else {score -= 1;}
+                if (high >= 50 && high <= 80) { score += 3; }
+                else if (high >= 40 && high < 50) { score += 2; }
+                else if (high > 80 && high <= 90) { score += 1; }
+                else if (high > 90) { score -= 2; }
+                else { score -= 1; }
             }
         }
 
         return score;
     }
-    
 }
