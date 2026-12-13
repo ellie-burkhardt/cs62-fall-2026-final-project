@@ -32,6 +32,7 @@ public class Outerwear extends Clothing{
         return name.substring(0, 1).toUpperCase() + name.substring(1);
     }
 
+
     @Override
     public String getType() {
         return "Outerwear";

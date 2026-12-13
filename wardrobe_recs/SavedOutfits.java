@@ -1,43 +1,44 @@
 package wardrobe_recs;
+
 import java.util.ArrayList;
 import java.lang.StringBuilder;
 
-
+// Keeps track of outfits the user chose to save during their session
 public class SavedOutfits {
-    
-    private ArrayList<Outfit> saved;
-    
 
+    private ArrayList<Outfit> saved;
 
     // Constructor
     public SavedOutfits() {
-        saved = new ArrayList<Outfit>();
+        saved = new ArrayList<>();
     }
 
     /**
-     * Adds an outfit to saved
-     * @param Outfit O
+     * Adds an outfit to the saved list.
+     *
+     * @param o outfit to save
      */
-    public void add(Outfit O) {
-        saved.add(O);
+    public void add(Outfit o) {
+        saved.add(o);
     }
-    
+
     /**
-     * 
-     * @return whether our list of saved outfits is empty
+     * Checks whether any outfits have been saved yet.
+     *
+     * @return true if the saved list is empty
      */
     public boolean isEmpty() {
         if (saved.isEmpty()) {
             return true;
-        }
-        else {
+        } else {
             return false;
         }
     }
 
-    /**    
-     * 
-     * @return a String version of the List of saved outfits
+    /**
+     * Formats all saved outfits into a numbered string.
+     *
+     * @return string version of the saved outfits list
      */
     @Override
     public String toString() {
@@ -45,7 +46,8 @@ public class SavedOutfits {
         int i = 1;
 
         for (Outfit o : saved) {
-           s.append(i + ":"+ o.toString()+ "\n");
+            // Increment i so each saved outfit gets its own number
+            s.append(i++ + ":" + o.toString() + "\n");
         }
 
         return s.toString();
