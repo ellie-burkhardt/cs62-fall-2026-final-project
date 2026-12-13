@@ -1,1 +1,3 @@
 # cs62-fall-2026-final-project
+
+This project is an interactive tool that allows students to efficiently and accurately select outfits appropriate for weather and their planned activities. We wanted to create a tool for students who don't have enough time to check the weather and properly organize their closet. First, the user will be prompted to add items in their wardrobe. Then they can select the option to recieve an outfit recommednation based on further entered information about their activities.

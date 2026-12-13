@@ -14,13 +14,15 @@ public class Outfit {
     private Shirt shirt;
     private Shoes shoes;
     private Socks socks;
+    private WeatherData dayData;
 
-    public Outfit(Outerwear o, Pants p, Shirt s1, Shoes s2, Socks s3){
+    public Outfit(Outerwear o, Pants p, Shirt s1, Shoes s2, Socks s3, WeatherData data){
         outer = o;
         pants = p;
         shirt = s1;
         shoes = s2;
         socks = s3;
+        dayData = data;
     }
 
     public Outerwear getOuter() { 

@@ -21,6 +21,8 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.io.IOException;
 import java.time.LocalDate;
+import clothing.general.ActivityLevel;
+import java.util.ArrayList;
 
 
 public class MainRecommender {
@@ -29,6 +31,7 @@ public class MainRecommender {
     private static Scanner newScan = new Scanner(System.in);
     private static Recommender recommender = new Recommender();
     private static String currUser;
+    private static SavedOutfits savedOutfits = new SavedOutfits();
 
      /**
      * Helper function for adding types using enumeration classes
@@ -76,28 +79,29 @@ public class MainRecommender {
 
             case OUTERWEAR -> {
                 OuterwearType newType = pickEnum(newScan, OuterwearType.class, "Pick an outerwear type:");
-                clothing = new Outerwear(newType, null, null, null, null);
+                clothing = new Outerwear(newType, null, null, null, null,null);
             }
 
             case PANTS -> {
                 PantsType newType = pickEnum(newScan, PantsType.class, "Pick a pants type:");
-                clothing = new Pants(newType, null, null, null, null);
+                clothing = new Pants(newType, null, null, null, null, null);
             }
 
             case SHIRT -> {
                 ShirtType newType = pickEnum(newScan, ShirtType.class, "Pick a shirt type:");
-                clothing = new Shirt(newType, null, null, null, null);
+                clothing = new Shirt(newType, null, null, null, null, null);
             }
 
             case SHOES -> {
                 ShoeType newType = pickEnum(newScan, ShoeType.class, "Pick a shoe type:");
-                clothing = new Shoes(newType, null, null, null, null);
+                clothing = new Shoes(newType, null, null, null, null, null);
             }
 
             case SOCKS -> {
                 SocksType newType = pickEnum(newScan, SocksType.class, "Pick a sock type:");
-                clothing = new Socks(newType, null, null, null, null);
+                clothing = new Socks(newType, null, null, null, null, null);
             }
+
 
             default -> throw new IllegalArgumentException("Unknown clothing type: " + type);
         }
@@ -107,12 +111,14 @@ public class MainRecommender {
         Weight weight = pickEnum(newScan, Weight.class, "Pick a weight:");
         Color color = pickEnum(newScan, Color.class, "Pick a color:");
         Vibe vibe = pickEnum(newScan, Vibe.class, "Pick a vibe:");
+        ActivityLevel level = pickEnum(newScan, ActivityLevel.class, "Pick an Activity Level:");
 
         // Return the completed object
         clothing.setFabric(fabric);
         clothing.setWeight(weight);
         clothing.setColor(color);
         clothing.setVibe(vibe);
+        clothing.setActivityLevel(level);
 
         return clothing;
     }
@@ -193,7 +199,12 @@ public class MainRecommender {
                 }
 
                 case 6 -> {
-                    System.out.println(wardrobe.toString()); 
+                    if (wardrobe.isEmpty()) {
+                        System.out.println("Wardrobe Empty!! Add clothes to recieve recommendations!");
+                    }
+                    else {
+                        wardrobe.toString(); 
+                    }
                     break;
                 }
 
@@ -284,11 +295,50 @@ public class MainRecommender {
 
                 case 9 -> {
                     populateWardrobe();
+                    System.out.println("How active will you be today?: \n 1: Low \n 2: Medium \n 3: High");
+                    int activity = newScan.nextInt();
+                    ActivityLevel a;
+
+                    switch (activity) {
+                        case 1 -> a = ActivityLevel.LOW;
+                        case 2 -> a = ActivityLevel.MEDIUM;
+                        case 3 -> a = ActivityLevel.HIGH;
+                        default -> a = ActivityLevel.LOW;
+                    }
+
+
+                    WeatherLoader wl = new WeatherLoader("defualt path");
+
+                    Outfit recommended = recommender.makeRecommendation(date, wl, v, a, wardrobe);
+                    System.out.println("Your recommended outfit!: \n Outerwear:" + recommended.getOuter() + "\n Shirt:" + recommended.getShirt() + "\n Pants:" + recommended.getPants() + "\n Socks:" + recommended.getSocks() + "\n Shoes:" + recommended.getShoes());
+                    System.out.println("Would you like to save this outfit? \n 1: Yes \n 2: No");
+
+                    int saved = newScan.nextInt();
+
+                    if (saved == 1) {
+                        savedOutfits.add(recommended);
+                    }
+
+                    System.out.println("Successfully saved!");
                     break;
+                }
+
+                case 8 -> {
+                    if (savedOutfits.isEmpty()) {
+                        System.out.println("No saved outfits! Ask for a recommendation and a date to get outfits to save!");
+                    } 
+                    else {
+                        System.out.println(savedOutfits.toString());
+                    }
+        
+                   break;
+
                 }
 
                 default -> {
                     System.out.println("Invalid Choice! Try again.\n");
+                    System.out.println("Invalid Choice! Try again.");
+                    break;
                 }
 
             }
@@ -403,7 +453,6 @@ public class MainRecommender {
                 "Error saving wardrobe: " + e.getMessage()
             );
         }
-    }
 
     public static void main(String[] args){
 
