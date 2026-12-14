@@ -224,9 +224,11 @@ public class MainRecommender {
                     case 7 -> {
                         newScan.nextLine();
                         System.out.println("What type of clothing would you like to remove?");
+                        System.out.println("------------------------------------------------------------");
                         System.out.println("Enter Outerwear, Pants, Shirt, Shoe, or Sock:");
                         String enteredType = newScan.nextLine().trim();
                         String type = normalizeClothingType(enteredType);
+                         System.out.println("------------------------------------------------------------");
 
                         if (type == null) {
                             System.out.println("Invalid selection, please try again and enter a clothing type");
@@ -245,8 +247,10 @@ public class MainRecommender {
                                 System.out.println((k + 1) + ". " + clothingList.get(k));
                             }
 
+                            System.out.println("------------------------------------------------------------");
                             int choice = newScan.nextInt();
                             newScan.nextLine();
+                            System.out.println("------------------------------------------------------------");
 
                             if (choice >= 1 && choice <= clothingList.size()) {
                                 Clothing clothing = clothingList.get(choice - 1);
@@ -326,10 +330,11 @@ public class MainRecommender {
                         }
                     }
 
-                    /* Code used for testing but wanted to show off that I used it*/
+                    /* Code used for testing but wanted to show off that I used it
                     case 10 -> {
                         populateWardrobe();
                     }
+                    */
 
                     default -> {
                         System.out.println("\nInvalid selection, please try again and enter a valid number");

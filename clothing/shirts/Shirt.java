@@ -19,10 +19,19 @@ public class Shirt extends Clothing {
     // Instance variables 
     private ShirtType shirtType; 
 
+    private Fabric fabric; 
+    private Weight weight;
+    private Color color; 
+    private Vibe vibe; 
+
     // Constructor
     public Shirt(ShirtType shirtType, Fabric fabric, Weight weight, Color color, Vibe vibe, ActivityLevel level) {
         super(fabric, weight, color, vibe, level);
         this.shirtType = shirtType;
+        this.fabric = fabric; 
+        this.weight = weight;
+        this.color = color; 
+        this.vibe = vibe; 
     }
 
     /**
@@ -42,6 +51,14 @@ public class Shirt extends Clothing {
     @Override
     public String getType() {
         return "Shirt";
+    }
+
+    @Override
+    public String toString() {
+        return color + " " + shirtType.toString()
+                + " | " + fabric
+                + " | " + weight
+                + " | Vibe: " + vibe;
     }
 
     // main method for tests

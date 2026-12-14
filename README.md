@@ -1,4 +1,4 @@
-# cs62-fall-2026-final-project
+# Outfit Recommendations Based on Activity and Historical Weather Data
 
 ## Description
 This project is an interactive tool that allows students to efficiently and accurately select outfits appropriate for weather and their planned activities. We wanted to create a tool for students who don't have enough time to check the weather and properly organize their closet. First, the user will be prompted create their own username to access previously saved wardrobes, then they are prompted to add items in their wardrobe. Then they can select the option to recieve an outfit recommednation based on further entered information about their activities. They can then save their outfits, and repeat any of the previous commands. Example calls are below.
@@ -50,17 +50,13 @@ Run the MainRecommender class under wardrobe_recs
 The program asks for a username.
 Each user's wardrobe is saved and reloaded automatically the next time they log in.
 ```
-==================================================
   Welcome to the Wardrobe Recommender!
-==================================================
 Enter your username: maddie
 
 Welcome back, maddie!
 Current wardrobe count: 0 item(s).
 
-==================================================
 WARDROBE RECOMMENDER
-==================================================
 [Add Clothing]
     1 Outerwear      2 Pants         3 Shirt
     4 Shoes          5 Socks

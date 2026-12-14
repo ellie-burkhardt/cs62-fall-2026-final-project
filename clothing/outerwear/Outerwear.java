@@ -17,12 +17,21 @@ import clothing.general.Weight;
 public class Outerwear extends Clothing {
     
     // Instance variables 
-    private OuterwearType outerwearType; 
+    private OuterwearType outerwearType;
+
+    private Fabric fabric; 
+    private Weight weight;
+    private Color color; 
+    private Vibe vibe; 
 
     // Constructor
     public Outerwear(OuterwearType outerwearType, Fabric fabric, Weight weight, Color color, Vibe vibe, ActivityLevel level) {
         super(fabric, weight, color, vibe, level);
         this.outerwearType = outerwearType;
+        this.fabric = fabric; 
+        this.weight = weight;
+        this.color = color; 
+        this.vibe = vibe; 
     }
 
     /**
@@ -45,6 +54,14 @@ public class Outerwear extends Clothing {
         return "Outerwear";
     }
 
+    @Override
+    public String toString() {
+        return color + " " + outerwearType.toString()
+                + " | " + fabric
+                + " | " + weight
+                + " | Vibe: " + vibe;
+    }
+
     // main method for tests
     public static void main(String[] args){
         Fabric fabric = Fabric.COTTON;
@@ -61,6 +78,7 @@ public class Outerwear extends Clothing {
         System.out.println(newpiece.getVibe());
         System.out.println(newpiece.getWeight());
         System.out.println(newpiece.getActivityLevel());
+        System.out.println(newpiece.toString());
 
-}
+    }
 }
