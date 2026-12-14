@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"clothing.general"},{"l":"clothing.outerwear"},{"l":"clothing.pants"},{"l":"clothing.shirts"},{"l":"clothing.shoes"},{"l":"clothing.socks"},{"l":"wardrobe_recs"}];updateSearchResults();
