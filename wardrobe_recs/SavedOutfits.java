@@ -25,7 +25,15 @@ public class SavedOutfits implements Serializable {
     // Constructor
     public SavedOutfits(String username) {
 
-        filename = username + "_savedOutfits.txt";
+        // create the wardrobes directory IF THEY DONT ALREADY EXIST
+        File directory = new File("data/wardrobes");
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
+
+        // update that file path
+        filename = "data/wardrobes/" + username + "_savedOutfits.txt";
+
         File file = new File(filename);
 
         if (file.exists() && file.length() > 0) {

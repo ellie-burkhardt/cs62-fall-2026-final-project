@@ -163,8 +163,7 @@ public class Wardrobe {
         }
     }
 
-    /**    
-     * TODO: Fix this, it returns the item codes
+    /**   
      * toString method that prints out all clothes separated by category
      */
     @Override 
