@@ -25,6 +25,19 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+/**
+ * The MainRecommender class serves as the user interface for the Wardrobe Recommender 
+ * application. This allows users to manage their personal wardrobes, including 
+ * adding, viewing, and removing clothing items. It also coordinates the generation of 
+ * outfit recommendations based on historical weather data, user-selected stype
+ * preferences, and activity levels. Additionally, the application supports saving and 
+ * loading individual user wardrobes. 
+ * 
+ * This class interacts with the Wardrobe, Recommender, WeatherLoader, Outfit, and SavedOutfits 
+ * classes.
+ * 
+ * @Author Maddie + edits from Ellie
+ */
 public class MainRecommender {
 
     private static Wardrobe wardrobe = new Wardrobe();
@@ -36,7 +49,8 @@ public class MainRecommender {
     private static final String WEATHER_PATH = "data/processed/claremont_weather_data.txt";
 
     /**
-     * Helper function for adding types using enumeration classes
+     * Helper function for adding types using enumeration classes. Displays the available 
+     * constants of an enumeration and allows the user to select one through console input.
      * 
      * @param <E>
      * @param scan
@@ -71,6 +85,14 @@ public class MainRecommender {
         }
     }
 
+    /**
+     * Creates a clothing object based on the specified clothing category. Prompts the user to 
+     * select a specific clothing subtype and its shared attributes, including fabric, weight, 
+     * color, vibe, and activity level.
+     * 
+     * @param type the general category of clothing to create
+     * @return a Clothing object containing the selected attributes
+     */
     public static Clothing enumProtocol(ClothingType type) {
 
         Clothing clothing;
@@ -321,6 +343,13 @@ public class MainRecommender {
         }
     }
 
+    /**
+     * Converts a clothing category entered by the user into a standardized category name
+     * recognized by the Wardrobe class.
+     * 
+     * @param enteredType the clothing category entered by the user
+     * @return the standardized clothing category name, or null if other
+     */
     private static String normalizeClothingType(String enteredType) {
         return switch (enteredType.toLowerCase()) {
             case "outerwear" -> "Outerwear";
@@ -428,6 +457,9 @@ public class MainRecommender {
         System.out.println("Wardrobe successfully populated! Yay!");
     }
 
+    /**
+     * Saves the current user's wardrobe to storage and displays a confirmation message.
+     */
     private static void saveCurrentWardrobe() {
 
         try {
@@ -440,6 +472,13 @@ public class MainRecommender {
         }
     }
 
+    /**
+     * Starts the application. Prompts the user for a username, initializes their saved 
+     * outfits, and attempts to load their previously saved wardrobe. If loading succeeds, 
+     * displays the user's wardrobe information and launches the main menu.
+     * 
+     * @param args
+     */
     public static void main(String[] args) {
 
         System.out.println("Welcome to the Wardrobe Recommender!");

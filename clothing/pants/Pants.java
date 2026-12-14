@@ -7,6 +7,13 @@ import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
 
+/**
+ * Represents pants, such as a jeans or khakis. Extends the Clothing 
+ * class and includes an pants-specific type in addition to general clothing 
+ * characteristics.
+ * 
+ * @author Ellie
+ */
 public class Pants extends Clothing{
     
     // Instance variables 
@@ -37,6 +44,7 @@ public class Pants extends Clothing{
         return "Pants";
     }
 
+    // main method for tests
     public static void main(String[] args){
         Fabric fabric = Fabric.COTTON;
         Vibe vibe = Vibe.FORMAL;

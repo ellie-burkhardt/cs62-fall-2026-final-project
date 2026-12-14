@@ -1,7 +1,6 @@
 package clothing.general;
 
 /**
- * 
  * Possible fabric type for each item
  */
 public enum Fabric {

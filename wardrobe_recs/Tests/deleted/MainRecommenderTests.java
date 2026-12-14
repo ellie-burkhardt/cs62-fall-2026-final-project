@@ -1,4 +1,4 @@
-package wardrobe_recs.Tests;
+package wardrobe_recs.Tests.deleted;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;

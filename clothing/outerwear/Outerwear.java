@@ -7,6 +7,13 @@ import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
 
+/**
+ * Represents a piece of outerwear, such as a coat or jacket. Extends the Clothing 
+ * class and includes an outerwear-specific type in addition to general clothing 
+ * characteristics.
+ * 
+ * @author Ellie
+ */
 public class Outerwear extends Clothing {
     
     // Instance variables 
@@ -38,8 +45,7 @@ public class Outerwear extends Clothing {
         return "Outerwear";
     }
 
-
-
+    // main method for tests
     public static void main(String[] args){
         Fabric fabric = Fabric.COTTON;
         Vibe vibe = Vibe.FORMAL;
@@ -55,7 +61,6 @@ public class Outerwear extends Clothing {
         System.out.println(newpiece.getVibe());
         System.out.println(newpiece.getWeight());
         System.out.println(newpiece.getActivityLevel());
-
 
 }
 }

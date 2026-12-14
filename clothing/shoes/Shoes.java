@@ -7,6 +7,13 @@ import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
 
+/**
+ * Represents a pair of shoes, such as a sneakers or flats. Extends the Clothing 
+ * class and includes an shoes-specific type in addition to general clothing 
+ * characteristics.
+ * 
+ * @author Ellie
+ */
 public class Shoes extends Clothing{
     // Instance variables 
     private ShoeType shoeType; 
@@ -35,7 +42,9 @@ public class Shoes extends Clothing{
     public String getType() {
         return "Shoe";
     }
-     public static void main(String[] args){
+
+    // main method for tests 
+    public static void main(String[] args){
         Fabric fabric = Fabric.COTTON;
         Vibe vibe = Vibe.FORMAL;
         Weight weight = Weight.HEAVYWEIGHT;

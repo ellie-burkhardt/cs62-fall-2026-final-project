@@ -1,8 +1,12 @@
-package wardrobe_recs.Tests;
+package wardrobe_recs.Tests.deleted;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.platform.launcher.Launcher;
+import org.junit.platform.launcher.LauncherDiscoveryRequest;
+import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
+import org.junit.platform.launcher.core.LauncherFactory;
 
 import clothing.general.*;
 import clothing.outerwear.*;
@@ -23,6 +27,7 @@ public class EdgeCaseTests {
 
     @Test
     public void weatherDataThresholdsAndAverageTest() {
+
         LocalDate d = LocalDate.of(2024, 2, 10);
 
         // Just below rain (1.0 mm) and wind (15.0 mph) cutoffs
@@ -35,11 +40,14 @@ public class EdgeCaseTests {
         WeatherData breezyRain = new WeatherData(d, 70.0, 50.0, 50.0, 1.0, 20.0, 15.0);
         assertTrue(breezyRain.isRainy());
         assertTrue(breezyRain.isWindy());
+
     }
 
     @Test
     public void weatherLoaderSkipsBadRowsAndMissingFileTest(@TempDir Path tempDir) throws IOException {
+        
         Path badWeather = tempDir.resolve("bad_weather.txt");
+
         Files.writeString(badWeather,
                 "date high low humidity precip gradient wind\n" +
                 "2024-01-01 72.0 52.0 45.0 0.0 20.0 6.0\n" +
@@ -60,6 +68,7 @@ public class EdgeCaseTests {
 
     @Test
     public void wardrobeLegacySixFieldAndInvalidInputTest() throws IOException {
+
         String legacyUser = "junit_legacy_user";
         Path legacyFile = Path.of("data", "wardrobes", legacyUser + ".txt");
 
@@ -123,52 +132,80 @@ public class EdgeCaseTests {
     }
 
     @Test
-    public void savedOutfitsHandlesNullAndNumbersMultipleItems() {
-        SavedOutfits saved = new SavedOutfits();
-        assertTrue(saved.isEmpty());
+    public void savedOutfitsHandlesNullAndNumbersMultipleItems() throws IOException {
+        String username = "junit_saved_test";
+        Path savedFile = Path.of("data", "wardrobes", username + "_savedOutfits.txt");
 
-        saved.add(null);
-        assertTrue(saved.isEmpty());
+        try {
+            Files.deleteIfExists(savedFile);
 
-        WeatherData wd = new WeatherData(LocalDate.of(2024, 4, 1),
-                74.0, 54.0, 48.0, 0.0, 20.0, 7.0);
+            SavedOutfits saved = new SavedOutfits(username);
+            assertTrue(saved.isEmpty());
 
-        Outfit first = new Outfit(
-                new Outerwear(OuterwearType.WINDBREAKER, Fabric.POLYESTER, Weight.LIGHTWEIGHT,
-                        Color.BLUE, Vibe.CASUAL, ActivityLevel.MEDIUM),
-                new Pants(PantsType.JEANS, Fabric.DENIM, Weight.MIDWEIGHT,
-                        Color.BLUE, Vibe.CASUAL, ActivityLevel.MEDIUM),
-                new Shirt(ShirtType.TSHIRT, Fabric.COTTON, Weight.LIGHTWEIGHT,
-                        Color.WHITE, Vibe.CASUAL, ActivityLevel.MEDIUM),
-                new Shoes(ShoeType.SNEAKERS, Fabric.LEATHER, Weight.MIDWEIGHT,
-                        Color.WHITE, Vibe.CASUAL, ActivityLevel.MEDIUM),
-                new Socks(SocksType.CREW, Fabric.COTTON, Weight.LIGHTWEIGHT,
-                        Color.BLACK, Vibe.CASUAL, ActivityLevel.MEDIUM),
-                wd, Vibe.CASUAL, ActivityLevel.MEDIUM
-        );
+            LocalDate firstDate = LocalDate.of(2024, 4, 1);
+            LocalDate secondDate = LocalDate.of(2024, 4, 2);
 
-        Outfit second = new Outfit(
-                new Outerwear(OuterwearType.COAT, Fabric.WOOL, Weight.HEAVYWEIGHT,
-                        Color.BLACK, Vibe.FORMAL, ActivityLevel.LOW),
-                new Pants(PantsType.DRESS_PANTS, Fabric.WOOL, Weight.MIDWEIGHT,
-                        Color.BLACK, Vibe.FORMAL, ActivityLevel.LOW),
-                new Shirt(ShirtType.BUTTON_UP, Fabric.COTTON, Weight.LIGHTWEIGHT,
-                        Color.WHITE, Vibe.FORMAL, ActivityLevel.LOW),
-                new Shoes(ShoeType.DRESS_SHOES, Fabric.LEATHER, Weight.MIDWEIGHT,
-                        Color.BLACK, Vibe.FORMAL, ActivityLevel.LOW),
-                new Socks(SocksType.CREW, Fabric.COTTON, Weight.LIGHTWEIGHT,
-                        Color.BLACK, Vibe.FORMAL, ActivityLevel.LOW),
-                wd, Vibe.FORMAL, ActivityLevel.LOW
-        );
+            WeatherData wd = new WeatherData(firstDate, 74.0, 54.0, 48.0, 0.0, 20.0, 7.0);
 
-        saved.add(first);
-        saved.add(second);
+            Outfit first = new Outfit(
+                new Outerwear(OuterwearType.WINDBREAKER, Fabric.POLYESTER, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.CASUAL, ActivityLevel.MEDIUM),
+                new Pants(PantsType.JEANS, Fabric.DENIM, Weight.MIDWEIGHT, Color.BLUE, Vibe.CASUAL, ActivityLevel.MEDIUM),
+                new Shirt(ShirtType.TSHIRT, Fabric.COTTON, Weight.LIGHTWEIGHT, Color.WHITE, Vibe.CASUAL, ActivityLevel.MEDIUM),
+                new Shoes(ShoeType.SNEAKERS, Fabric.LEATHER, Weight.MIDWEIGHT, Color.WHITE, Vibe.CASUAL, ActivityLevel.MEDIUM),
+                new Socks(SocksType.CREW, Fabric.COTTON, Weight.LIGHTWEIGHT, Color.BLACK, Vibe.CASUAL, ActivityLevel.MEDIUM),
+                wd,
+                ActivityLevel.MEDIUM
+            );
 
-        String output = saved.toString();
-        assertTrue(output.contains("1:"));
-        assertTrue(output.contains("2:"));
-        assertTrue(output.contains("2024-04-01"));
-        assertTrue(output.contains("CASUAL"));
-        assertTrue(output.contains("FORMAL"));
+            Outfit second = new Outfit(
+                new Outerwear(OuterwearType.COAT, Fabric.WOOL, Weight.HEAVYWEIGHT, Color.BLACK, Vibe.FORMAL, ActivityLevel.LOW),
+                new Pants(PantsType.DRESS_PANTS, Fabric.WOOL, Weight.MIDWEIGHT, Color.BLACK, Vibe.FORMAL, ActivityLevel.LOW),
+                new Shirt(ShirtType.BUTTON_UP, Fabric.COTTON, Weight.LIGHTWEIGHT, Color.WHITE, Vibe.FORMAL, ActivityLevel.LOW),
+                new Shoes(ShoeType.DRESS_SHOES, Fabric.LEATHER, Weight.MIDWEIGHT, Color.BLACK, Vibe.FORMAL, ActivityLevel.LOW),
+                new Socks(SocksType.CREW, Fabric.COTTON, Weight.LIGHTWEIGHT, Color.BLACK, Vibe.FORMAL, ActivityLevel.LOW),
+                wd,
+                ActivityLevel.LOW
+            );
+
+            // Save outfits with their respective dates
+            saved.add(firstDate, first);
+            saved.add(secondDate, second);
+
+            String output = saved.toString();
+
+            // Check that both dates were saved
+            assertTrue(output.contains("Date: 2024-04-01"));
+            assertTrue(output.contains("Date: 2024-04-02"));
+
+            // Check that both outfits were saved
+            assertTrue(output.contains("Outfit #1:"));
+            assertTrue(output.contains("CASUAL"));
+            assertTrue(output.contains("FORMAL"));
+
+            // Verify saved data persists after reloading from file
+            SavedOutfits reloaded = new SavedOutfits(username);
+            String reloadedOutput = reloaded.toString();
+
+            assertTrue(reloadedOutput.contains("2024-04-01"));
+            assertTrue(reloadedOutput.contains("2024-04-02"));
+            assertTrue(reloadedOutput.contains("CASUAL"));
+            assertTrue(reloadedOutput.contains("FORMAL"));
+
+        } 
+        finally {
+                Files.deleteIfExists(savedFile);
+        }
+    }
+
+    public static void main(String[] args) {
+        LauncherDiscoveryRequest request = LauncherDiscoveryRequestBuilder.request()
+                .selectors(org.junit.platform.engine.discovery.DiscoverySelectors
+                        .selectClass(EdgeCaseTests.class))
+                .build();
+
+        Launcher launcher = LauncherFactory.create();
+        launcher.execute(request);
+
+        System.out.println("EdgeCaseTests completed!");
     }
 }

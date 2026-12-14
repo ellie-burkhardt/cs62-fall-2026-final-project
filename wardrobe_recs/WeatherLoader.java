@@ -8,6 +8,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Loads weather data from a file and stores the readings for each date.
+ * 
+ * @author Maddie
+ */
 public class WeatherLoader{
 
     private final HashMap<LocalDate, WeatherData> readings;
@@ -17,9 +22,10 @@ public class WeatherLoader{
     }
 
     /**
+     * Reads and parses weather data from the specified file.
      * 
      * @param filePath
-     * @return WeatherData parsed into a List of WeatherData objects
+     * @return a HashMap mapping each valid LocalDate to it
      */
     public HashMap<LocalDate, WeatherData> loadFromFile(String filePath) {
 
@@ -116,8 +122,9 @@ public class WeatherLoader{
 
 
     /**
+     * Retrieves the weather data associated with a specified date.
      * 
-     * @param date
+     * @param date for which the weather data is requested. 
      * @return WeatherData object for the given data
      */
     public WeatherData getData(LocalDate date){

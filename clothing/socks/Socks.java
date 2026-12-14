@@ -7,6 +7,13 @@ import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
 
+/**
+ * Represents a pair of socks, such as a anke or crew. Extends the Clothing 
+ * class and includes an socks-specific type in addition to general clothing 
+ * characteristics.
+ * 
+ * @author Ellie
+ */
 public class Socks extends Clothing{
     // Instance variables 
     private SocksType socksType; 
@@ -36,7 +43,7 @@ public class Socks extends Clothing{
         return "Sock";
     }
 
-    
+    // main method for tests
     public static void main(String[] args){
         Fabric fabric = Fabric.COTTON;
         Vibe vibe = Vibe.FORMAL;
