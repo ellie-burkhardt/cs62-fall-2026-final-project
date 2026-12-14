@@ -1,29 +1,23 @@
 /**
- * Serializable was implemented in this program. I was too exhausted from 
- * writing the file mechanisms and wanted a simpler way to store the outfits. 
- * So, I googled how to do this and found the GeeksForGeeks documentation for 
- * this method. The documentation I used can be found here: 
+ * Users Serializable. Didn't know how to do it. Read a bunch of documentation. 
+ * Code is based on link below. 
  * 
  *  - https://www.geeksforgeeks.org/java/serializable-interface-in-java/
- *      - my code is VERY MUCH based on the example code here 
- *  - https://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html
- * 
+ *  
  *          - Ellie
  * 
  * 
- * //TOD0: fix the null thing and add functionality to store the date
+ * //TOD0: add functionality to store the date
  */
 
 package wardrobe_recs;
 import java.util.ArrayList;
-import java.util.Scanner;
 import java.lang.StringBuilder;
 import java.io.*;
 
-
-public class SavedOutfits {
+public class SavedOutfits implements Serializable {
     
-    private ArrayList<Outfit> saved;
+    private ArrayList<Outfit> saved = new ArrayList<>();
     private String filename;
 
     // Constructor
@@ -31,27 +25,23 @@ public class SavedOutfits {
 
         filename = username + "_savedOutfits.txt";
         File file = new File(filename);
-       
-        if (file.exists()) {
 
-            try{
-                FileInputStream fis = new FileInputStream(file);
-                ObjectInputStream ois = new ObjectInputStream(fis);
+        if (file.exists() && file.length() > 0) {
+
+            try (FileInputStream fis = new FileInputStream(file);
+                ObjectInputStream ois = new ObjectInputStream(fis)) {
 
                 saved = (ArrayList<Outfit>) ois.readObject();
 
-                ois.close();
             }
-            catch (IOException | ClassNotFoundException e){
-                System.out.println("An error occured loading the SavedOutfits file");
+            catch (IOException | ClassNotFoundException e) {
+                System.out.println("An error occurred loading the SavedOutfits file");
+                e.printStackTrace();
             }
-            
-
         }
         else {
-            saved = new ArrayList<Outfit>();
+            saved = new ArrayList<>();
         }
-
     }
 
     /**
@@ -91,6 +81,7 @@ public class SavedOutfits {
      */
     @Override
     public String toString() {
+
         StringBuilder s = new StringBuilder();
         int i = 1;
 
@@ -102,5 +93,30 @@ public class SavedOutfits {
         }
 
         return s.toString();
+
     }
+
+
+    /* Code used for testing
+    public static void main(String[] args) {
+
+        // Tests
+
+        String username = "ellie";
+
+        SavedOutfits test = new SavedOutfits(username);
+
+        // file loads?
+        System.out.println("Filename: " + test.filename);
+        System.out.println("Is saved empty? " + test.isEmpty());
+
+        // number of saved outfits
+        System.out.println("Number of saved outfits: " + test.saved.size());
+
+        // print outfits
+        System.out.println("Saved outfits:");
+        System.out.println(test.toString());
+    }
+    */
+
 }

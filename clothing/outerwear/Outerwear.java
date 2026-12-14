@@ -7,7 +7,7 @@ import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
 
-public class Outerwear extends Clothing{
+public class Outerwear extends Clothing {
     
     // Instance variables 
     private OuterwearType outerwearType; 

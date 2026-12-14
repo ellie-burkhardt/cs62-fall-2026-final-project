@@ -1,8 +1,9 @@
 package wardrobe_recs;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class WeatherData {
+public class WeatherData implements Serializable {
     private final LocalDate date;
     private final double highF;
     private final double lowF;

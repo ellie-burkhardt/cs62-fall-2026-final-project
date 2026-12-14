@@ -1,6 +1,8 @@
 package clothing.general;
 
-public abstract class Clothing {
+import java.io.Serializable; 
+
+public abstract class Clothing implements Serializable {
     
     // Instance variables 
     // private ClothingType type;

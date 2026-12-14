@@ -5,9 +5,9 @@ import clothing.pants.*;
 import clothing.shirts.*;
 import clothing.shoes.*;
 import clothing.socks.*;
+import java.io.Serializable;
 
-
-public class Outfit {
+public class Outfit implements Serializable {
     
     private Outerwear outer;
     private Pants pants;

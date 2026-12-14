@@ -31,7 +31,7 @@ public class MainRecommender {
     private static Scanner newScan = new Scanner(System.in);
     private static Recommender recommender = new Recommender();
     private static String currUser;
-    private static SavedOutfits savedOutfits = new SavedOutfits(currUser);
+    private static SavedOutfits savedOutfits;
 
     private static final String WEATHER_PATH = "data/processed/claremont_weather_data.txt";
 
@@ -216,7 +216,8 @@ public class MainRecommender {
 
                         if (clothingList.isEmpty()) {
                             System.out.println("No clothing of that type found!");
-                        } else {
+                        } 
+                        else {
                             System.out.println("Select the clothing item you want to remove:");
 
                             for (int k = 0; k < clothingList.size(); k++) {
@@ -441,6 +442,8 @@ public class MainRecommender {
         System.out.println("Welcome to the Wardrobe Recommender!");
         System.out.print("Enter your username: ");
         currUser = newScan.nextLine().trim();
+
+        savedOutfits = new SavedOutfits(currUser);
 
         try {
             wardrobe = Wardrobe.loadForUser(currUser);
