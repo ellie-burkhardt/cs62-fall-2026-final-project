@@ -47,8 +47,7 @@ public class Outfit implements Serializable {
 
     @Override
     public String toString() {
-        return "\nYour Outfit: \n" +
-                "   Outerwear: " + outer + "\n" +
+        return  "   Outerwear: " + outer + "\n" +
                 "   Top: " + shirt + "\n" +
                 "   Bottoms: " + pants + "\n" +
                 "   Shoes: " + shoes + "\n" +

@@ -12,12 +12,14 @@
 
 package wardrobe_recs;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.lang.StringBuilder;
+import java.time.LocalDate;
 import java.io.*;
 
 public class SavedOutfits implements Serializable {
     
-    private ArrayList<Outfit> saved = new ArrayList<>();
+    private HashMap<LocalDate, ArrayList<Outfit>> saved = new HashMap<>();
     private String filename;
 
     // Constructor
@@ -31,7 +33,7 @@ public class SavedOutfits implements Serializable {
             try (FileInputStream fis = new FileInputStream(file);
                 ObjectInputStream ois = new ObjectInputStream(fis)) {
 
-                saved = (ArrayList<Outfit>) ois.readObject();
+                saved = (HashMap<LocalDate, ArrayList<Outfit>>) ois.readObject();
 
             }
             catch (IOException | ClassNotFoundException e) {
@@ -40,17 +42,18 @@ public class SavedOutfits implements Serializable {
             }
         }
         else {
-            saved = new ArrayList<>();
+            saved = new HashMap<>();
         }
     }
 
     /**
      * Adds an outfit to saved
-     * @param Outfit O
+     * @param Outfit outfit
      */
-    public void add(Outfit O) {
+    public void add(LocalDate date, Outfit outfit) {
 
-        saved.add(O);
+        saved.putIfAbsent(date, new ArrayList<>());
+        saved.get(date).add(outfit);
 
         // save the updated list!
         try{
@@ -82,17 +85,23 @@ public class SavedOutfits implements Serializable {
     @Override
     public String toString() {
 
-        StringBuilder s = new StringBuilder();
-        int i = 1;
+        StringBuilder sb = new StringBuilder();
 
-        System.out.println("You have " + saved.size() + " saved outfits");
+        System.out.println("You have " + saved.size() + " saved dates\n");
 
-        for (Outfit o : saved) {
-           s.append("Outfit #" + i + ":"+ o.toString()+ "\n");
-           i++; 
+        for (LocalDate date : saved.keySet()) {
+            sb.append("Date: ").append(date).append("\n");
+            int i = 1;
+
+            for (Outfit o : saved.get(date)) {
+                sb.append("Outfit #").append(i).append(":\n");
+                sb.append(o.toString()).append("\n");
+                i++;
+            }
+
         }
 
-        return s.toString();
+        return sb.toString();
 
     }
 

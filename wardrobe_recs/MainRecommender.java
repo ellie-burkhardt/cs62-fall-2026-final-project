@@ -280,6 +280,7 @@ public class MainRecommender {
                             break;
                         }
 
+                        System.out.println("Your Outfit:");
                         System.out.println(recommended);
                         System.out.println("\nWould you like to save this outfit? \n 1: YES \n 2: NO");
                         System.out.println("------------------------------------------------------------");
@@ -288,7 +289,7 @@ public class MainRecommender {
                         System.out.println("------------------------------------------------------------");
 
                         if (saved == 1) {
-                            savedOutfits.add(recommended);
+                            savedOutfits.add(date, recommended);
                             System.out.println("Outfit successfully saved!");
                         } 
                         else {
