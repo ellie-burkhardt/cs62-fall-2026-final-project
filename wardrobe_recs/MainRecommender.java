@@ -326,11 +326,10 @@ public class MainRecommender {
                         }
                     }
 
-                    /* Code used for testing but wanted to show off that I used it
+                    /* Code used for testing but wanted to show off that I used it*/
                     case 10 -> {
                         populateWardrobe();
                     }
-                    */
 
                     default -> {
                         System.out.println("\nInvalid selection, please try again and enter a valid number");
