@@ -22,12 +22,6 @@ import clothing.socks.Socks;
 import clothing.socks.SocksType;
 
 import java.io.IOException;
-import clothing.shirts.ShirtType;
-import clothing.shirts.Shirt;
-import clothing.shoes.Shoes;
-import clothing.shoes.ShoeType;
-import clothing.socks.Socks;
-import clothing.socks.SocksType;
 
 import java.lang.StringBuilder;
 import java.nio.charset.StandardCharsets;

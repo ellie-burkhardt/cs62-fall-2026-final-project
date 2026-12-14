@@ -60,13 +60,14 @@ public class MainRecommender {
             System.out.println("------------------------------------------------------------");
             System.out.print("Enter a number: ");
             int choice = scan.nextInt();
-            System.out.println("\n------------------------------------------------------------");
+            System.out.println("------------------------------------------------------------");
 
             if (choice >= 1 && choice <= options.length) {
                 return options[choice - 1];
             }
 
-            System.out.println("Invalid choice, try again.");
+            System.out.println("Invalid selection, please try again and enter a valid number");
+            System.out.println("------------------------------------------------------------");
         }
     }
 
@@ -134,7 +135,7 @@ public class MainRecommender {
 
         while (start) {
 
-            //System.out.println("Pick Between: \n 0: Exit \n 1: Add Outerwear \n 2: Add Pants\n 3: Add Shirts \n 4: Add Shoes \n 5: Add Socks \n 6: Show Wardrobe \n 7: Make Outfit Recommendation");
+            // https://stackoverflow.com/questions/28356801/triple-quotes-in-java-like-scala
             System.out.println("""
 
             Pick Between:
@@ -149,7 +150,6 @@ public class MainRecommender {
               8: Make Outfit Recommendation
               9: View Saved Outfits
               10: Automatically Populate Wardrobe
-
             """);
 
             try {
@@ -157,9 +157,9 @@ public class MainRecommender {
                 System.out.println("------------------------------------------------------------");
                 System.out.print("Enter a number: ");
                 int i = newScan.nextInt();
-                System.out.println("\n------------------------------------------------------------");
+                System.out.println("------------------------------------------------------------");
 
-                // Uses a switch to pick cases
+                // uses a switch to pick cases
                 switch (i) {
 
                     case 0 -> {
@@ -201,7 +201,6 @@ public class MainRecommender {
                     }
 
                     case 7 -> {
-                        // Consume the newline left by nextInt() before reading the category.
                         newScan.nextLine();
                         System.out.println("What type of clothing would you like to remove?");
                         System.out.println("Enter Outerwear, Pants, Shirt, Shoe, or Sock:");
@@ -209,7 +208,7 @@ public class MainRecommender {
                         String type = normalizeClothingType(enteredType);
 
                         if (type == null) {
-                            System.out.println("Invalid clothing category!");
+                            System.out.println("Invalid selection, please try again and enter a clothing type");
                             break;
                         }
 
@@ -233,7 +232,7 @@ public class MainRecommender {
 
                                 System.out.println("Clothing successfully removed!");
                             } else {
-                                System.out.println("Invalid selection!");
+                                System.out.println("Invalid selection, please try again and enter a valid number");
                             }
                         }
 
@@ -241,50 +240,57 @@ public class MainRecommender {
                     }
 
                     case 8 -> {
+
+                        String weatherPath = WEATHER_PATH;
+                        System.out.println("Weather data is available  November 22nd, 2023 through November 20th, 2026");
+                        WeatherLoader wl = new WeatherLoader(weatherPath);
+                        System.out.println();
+
                         System.out.println("Please enter a date");
-                        System.out.print("Year: ");
+                        System.out.print("  Year: ");
                         int year = newScan.nextInt();
 
-                        System.out.print("Month (as an integer): ");
+                        System.out.print("  Month (as an integer): ");
                         int mo = newScan.nextInt();
 
-                        System.out.print("Day: ");
+                        System.out.print("  Day: ");
                         int day = newScan.nextInt();
+                        System.out.println(); 
 
                         LocalDate date;
+
                         try {
                             date = LocalDate.of(year, mo, day);
-                        } catch (DateTimeException e) {
-                            System.out.println("That is not a valid calendar date. Please try again.");
+                        } 
+                        catch (DateTimeException e) {
+                            System.out.println("Invalid selection, please try again and enter a valid number");
                             break;
                         }
 
+                        System.out.println("------------------------------------------------------------");
                         Vibe v = pickEnum(newScan, Vibe.class, "What is the vibe?");
-                        ActivityLevel a = pickEnum(newScan, ActivityLevel.class,
-                                "How active will you be today?");
-
-                        //String weatherPath = "/Users/ellie/Documents/cs62/cs62-fall-2026-final-project/data/processed/claremont_weather_data.txt";
-
-                        String weatherPath = WEATHER_PATH;
-                        WeatherLoader wl = new WeatherLoader(weatherPath);
+                        ActivityLevel a = pickEnum(newScan, ActivityLevel.class, "How active will you be today?");
 
                         Outfit recommended = recommender.makeRecommendation(date, wl, v, a, wardrobe);
 
                         if (recommended == null) {
                             System.out.println("Could not generate an outfit. Either no weather data is available for "
-                                    + date + " or your wardrobe is missing one or more required clothing categories.");
+                                 + date + " or your wardrobe is missing one or more required clothing categories.");
                             break;
                         }
 
-                        System.out.println("Your recommended outfit:");
                         System.out.println(recommended);
-                        System.out.println("Would you like to save this outfit? \n 1: Yes \n 2: No");
+                        System.out.println("\nWould you like to save this outfit? \n 1: Yes \n 2: No");
 
+                        System.out.println("------------------------------------------------------------");
                         int saved = newScan.nextInt();
+                        System.out.println("------------------------------------------------------------");
+
                         if (saved == 1) {
                             savedOutfits.add(recommended);
                             System.out.println("Outfit successfully saved!");
-                        } else {
+                        } 
+                        else {
                             System.out.println("Outfit was not saved.");
                         }
                     }
@@ -302,11 +308,11 @@ public class MainRecommender {
                     }
 
                     default -> {
-                        System.out.println("Invalid Choice! Try again.\n");
+                        System.out.println("\nInvalid selection, please try again and enter a valid number");
                     }
                 }
             } catch (InputMismatchException e) {
-                System.out.println("\nPlease enter a number:\n");
+                System.out.println("\nInvalid selection, please try again and enter a valid number");
                 newScan.nextLine();
             }
         }
@@ -415,7 +421,7 @@ public class MainRecommender {
 
         saveCurrentWardrobe();
 
-        System.out.println("Wardrobe successfully populated!");
+        System.out.println("Wardrobe successfully populated! Yay!");
     }
 
     private static void saveCurrentWardrobe() {

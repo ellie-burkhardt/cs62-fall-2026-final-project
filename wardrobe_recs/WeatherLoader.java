@@ -104,7 +104,7 @@ public class WeatherLoader{
             System.out.println("All weather dates have complete data!");
         }
         else {
-            System.out.println("The following dates contain incomplete data:\n");
+            System.out.println("Unfortunately, the following dates contain incomplete data\nand are not available for recommendations:");
 
             for (LocalDate date : unavailableDates) {
                 System.out.println("  - " + date);
