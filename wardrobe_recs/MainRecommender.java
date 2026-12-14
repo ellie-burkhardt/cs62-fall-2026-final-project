@@ -149,7 +149,6 @@ public class MainRecommender {
               7: Remove Item
               8: Make Outfit Recommendation
               9: View Saved Outfits
-              10: Automatically Populate Wardrobe
             """);
 
             try {
@@ -305,9 +304,11 @@ public class MainRecommender {
                         }
                     }
 
+                    /* Code used for testing but wanted to show off that I used it
                     case 10 -> {
                         populateWardrobe();
                     }
+                    */
 
                     default -> {
                         System.out.println("\nInvalid selection, please try again and enter a valid number");
@@ -332,6 +333,7 @@ public class MainRecommender {
     }
 
     // I'm lazy so here is some automatic clothing adders
+    // This was for testing and no longer exists 
     public static void populateWardrobe() {
 
         // Outerwear
