@@ -2,9 +2,10 @@
  * Stores a user's saved outfits, organized by date
  * 
  * I used Serializable. Didn't know how to do it. Read a bunch of documentation. 
- * Code is HEAVILY based on link below. 
+ * Code is HEAVILY based on the GeeksForGeeks example. 
  * 
  *  - https://www.geeksforgeeks.org/java/serializable-interface-in-java/
+ *  - https://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html
  *  
  * @author Maddie + Ellie
  *
