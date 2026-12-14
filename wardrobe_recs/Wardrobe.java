@@ -22,10 +22,13 @@ import clothing.socks.Socks;
 import clothing.socks.SocksType;
 
 import java.io.IOException;
+
 import java.lang.StringBuilder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+
 
 public class Wardrobe {
 
@@ -37,7 +40,6 @@ public class Wardrobe {
         clothes = new HashMap<>();
     }
 
-    // Builds the right Clothing subclass from a pipe-delimited row
     private static Clothing createClothing(String[] fields) {
 
         String category = fields[0].trim().toLowerCase();
@@ -57,42 +59,42 @@ public class Wardrobe {
         return switch (category) {
 
             case "outerwear" -> new Outerwear(
-                    OuterwearType.valueOf(subtype), fabric, weight, color, vibe, activityLevel
+                OuterwearType.valueOf(subtype),fabric, weight, color, vibe, activityLevel
             );
 
             case "pants" -> new Pants(
-                    PantsType.valueOf(subtype),
-                    fabric, weight, color, vibe, activityLevel
+                PantsType.valueOf(subtype),
+                fabric, weight, color, vibe, activityLevel
             );
 
             case "shirt", "shirts" -> new Shirt(
-                    ShirtType.valueOf(subtype),
-                    fabric, weight, color, vibe, activityLevel
+                ShirtType.valueOf(subtype),
+                fabric, weight, color, vibe, activityLevel
             );
 
             case "shoe", "shoes" -> new Shoes(
-                    ShoeType.valueOf(subtype),
-                    fabric, weight, color, vibe, activityLevel
+                ShoeType.valueOf(subtype),
+                fabric, weight, color, vibe, activityLevel
             );
 
             case "sock", "socks" -> new Socks(
-                    SocksType.valueOf(subtype),
-                    fabric, weight, color, vibe, activityLevel
+                SocksType.valueOf(subtype),
+                fabric, weight, color, vibe, activityLevel
             );
 
             default -> throw new IllegalArgumentException(
-                    "Unknown clothing type: " + fields[0]
+                "Unknown clothing type: " + fields[0]
             );
         };
     }
 
     /**
-     * Add clothing items to the HashMap.
-     *
-     * @param clothing item to add
+     * Add clothing items to the HashMap
+     * 
+     * @param clothing
      */
-    public void addClothing(Clothing clothing) {
-        String type = clothing.getType();
+    public void addClothing (Clothing clothing){
+        String type = clothing.getType(); 
 
         // delete
         System.out.println("Adding clothing with type: " + type);
@@ -101,27 +103,28 @@ public class Wardrobe {
         // BONUS: fun little .putIfAbsent method from HashMap documentation
         clothes.putIfAbsent(type, new ArrayList<>());
         clothes.get(type).add(clothing);
+
     }
 
     /**
-     * Removes clothing from the HashMap if it exists.
-     *
-     * @param clothing item to remove
+     * Removes clothing from the HashMap if it exists
+     * 
+     * @param clothing
      */
-    public void removeClothing(Clothing clothing) {
-        String type = clothing.getType();
+    public void removeClothing(Clothing clothing){
+        String type = clothing.getType(); 
 
         // Check to make sure that the HashMap contains the clothing item
-        if (clothes.containsKey(type)) {
+        if (clothes.containsKey(type)){
             // Remove
             clothes.get(type).remove(clothing);
         }
     }
 
     /**
-     * Returns an ArrayList of all the clothes of a particular type.
-     *
-     * @param type clothing category name
+     * Returns an ArrayList of all the clothes of a particular type
+     * 
+     * @param type
      * @return the ArrayList of the clothing type
      */
     public ArrayList<Clothing> getClothing(String type) {
@@ -134,8 +137,7 @@ public class Wardrobe {
     }
 
     /**
-     * Returns the total number of clothes.
-     *
+     * Returns the total number of clothes
      * @return number of clothes
      */
     public int getTotalClothing() {
@@ -149,22 +151,22 @@ public class Wardrobe {
     }
 
     /**
-     * Checks whether the closet is empty.
-     *
+     * 
      * @return whether the closet is empty
      */
     public boolean isEmpty() {
         if (clothes.isEmpty()) {
             return true;
-        } else {
+        }
+        else {
             return false;
         }
     }
 
-    /**
-     * Formats all clothes grouped by category for display.
+    /**   
+     * toString method that prints out all clothes separated by category
      */
-    @Override
+    @Override 
     public String toString() {
 
         StringBuilder sb = new StringBuilder();
@@ -172,8 +174,8 @@ public class Wardrobe {
 
         sb.append(newline);
         sb.append("Total number of clothing items: \n")
-                .append(this.getTotalClothing())
-                .append(newline);
+        .append(this.getTotalClothing())
+        .append(newline);
 
         for (HashMap.Entry<String, ArrayList<Clothing>> entry : clothes.entrySet()) {
 
@@ -183,17 +185,17 @@ public class Wardrobe {
             sb.append(newline);
 
             sb.append("────────────────────────────────────────")
-                    .append(newline);
+            .append(newline);
 
             int count = 1;
 
             for (Clothing item : entry.getValue()) {
 
-                sb.append(" ")
-                        .append(count++)
-                        .append(". ")
-                        .append(item.toString())
-                        .append(newline);
+                sb.append("    ")
+                .append(count++)
+                .append(". ")
+                .append(item.toString())
+                .append(newline);
             }
         }
 
@@ -215,7 +217,7 @@ public class Wardrobe {
             // https://www.geeksforgeeks.org/java/character-isletterordigit-in-java-with-examples/ <- documentation
             if (!Character.isLetterOrDigit(c) && c != '_' && c != '-') {
                 throw new IllegalArgumentException(
-                        "Username must contain only letters, numbers, _ or -."
+                    "Username must contain only letters, numbers, _ or -."
                 );
             }
 
@@ -233,8 +235,8 @@ public class Wardrobe {
 
         StringBuilder sb = new StringBuilder();
 
-        // header of the file (includes activity level so saved items round-trip cleanly)
-        sb.append("# category|subtype|fabric|weight|color|vibe|activity\n");
+        // header of the file
+        sb.append("# category|subtype|fabric|weight|color|vibe\n");
 
         // Go through every category in the HashMap
         for (ArrayList<Clothing> category : clothes.values()) {
@@ -242,13 +244,12 @@ public class Wardrobe {
             for (Clothing item : category) {
 
                 sb.append(item.getType()).append("|")
-                        .append(item.getSubtype().toUpperCase()).append("|")
-                        .append(item.getFabric()).append("|")
-                        .append(item.getWeight()).append("|")
-                        .append(item.getColor()).append("|")
-                        .append(item.getVibe()).append("|")
-                        .append(item.getActivityLevel())
-                        .append("\n");
+                    .append(item.getSubtype().toUpperCase()).append("|")
+                    .append(item.getFabric()).append("|")
+                    .append(item.getWeight()).append("|")
+                    .append(item.getColor()).append("|")
+                    .append(item.getVibe())
+                    .append("\n");
             }
         }
 
@@ -269,11 +270,11 @@ public class Wardrobe {
         }
 
         List<String> lines = Files.readAllLines(
-                file, StandardCharsets.UTF_8
+            file, StandardCharsets.UTF_8
         );
 
         HashMap<String, ArrayList<Clothing>> loadedClothes =
-                new HashMap<>();
+            new HashMap<>();
 
         for (int i = 0; i < lines.size(); i++) {
 
@@ -285,10 +286,9 @@ public class Wardrobe {
 
             String[] fields = line.split("\\|", -1);
 
-            // Accept both 6-field older files and 7-field files with activity level
-            if (fields.length < 6 || fields.length > 7) {
+            if (fields.length != 6) {
                 throw new IOException(
-                        "Invalid wardrobe data on line " + (i + 1)
+                    "Invalid wardrobe data on line " + (i + 1)
                 );
             }
 
@@ -297,13 +297,14 @@ public class Wardrobe {
                 Clothing item = createClothing(fields);
 
                 loadedClothes
-                        .computeIfAbsent(item.getType(), k -> new ArrayList<>())
-                        .add(item);
+                    .computeIfAbsent(item.getType(), k -> new ArrayList<>())
+                    .add(item);
 
-            } catch (IllegalArgumentException e) {
+            }
+            catch (IllegalArgumentException e) {
 
                 throw new IOException(
-                        "Invalid clothing data on line " + (i + 1), e
+                    "Invalid clothing data on line " + (i + 1), e
                 );
             }
         }
@@ -312,13 +313,13 @@ public class Wardrobe {
 
         return wardrobe;
     }
-
-    public static void main(String[] args) {
-        Outerwear outer1 = new Outerwear(OuterwearType.JACKET, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM);
-        Pants pants1 = new Pants(PantsType.JEANS, Fabric.LINEN, Weight.LIGHTWEIGHT, Color.BROWN, Vibe.FORMAL, ActivityLevel.HIGH);
-        Shirt shirt1 = new Shirt(ShirtType.POLO, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM);
-        Shoes shoe1 = new Shoes(ShoeType.SANDALS, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM);
-        Socks socks1 = new Socks(SocksType.KNEE_HIGH, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM);
+                
+    public static void main(String[] args){
+        Outerwear outer1 = new Outerwear(OuterwearType.JACKET, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM); 
+        Pants pants1 = new Pants(PantsType.JEANS, Fabric.LINEN, Weight.LIGHTWEIGHT,Color.BROWN, Vibe.FORMAL, ActivityLevel.HIGH);
+        Shirt shirt1 = new Shirt(ShirtType.POLO, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM); 
+        Shoes shoe1 = new Shoes(ShoeType.SANDALS, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM);     
+        Socks socks1 = new Socks(SocksType.KNEE_HIGH, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM); 
 
         Wardrobe w = new Wardrobe();
 
@@ -329,5 +330,9 @@ public class Wardrobe {
         w.addClothing(pants1);
 
         System.out.println(w.toString());
-    }
+
+        
+        
+    } 
+
 }

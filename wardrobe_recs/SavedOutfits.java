@@ -1,52 +1,139 @@
+/**
+ * Users Serializable. Didn't know how to do it. Read a bunch of documentation. 
+ * Code is based on link below. 
+ * 
+ *  - https://www.geeksforgeeks.org/java/serializable-interface-in-java/
+ *  
+ *          - Ellie
+ * 
+ * 
+ * //TOD0: add functionality to store the date
+ */
+
 package wardrobe_recs;
-
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.lang.StringBuilder;
+import java.time.LocalDate;
+import java.io.*;
 
-// Stores the outfits a user decides to keep during their current session
-public class SavedOutfits {
-
-    private ArrayList<Outfit> saved;
+public class SavedOutfits implements Serializable {
+    
+    private HashMap<LocalDate, ArrayList<Outfit>> saved = new HashMap<>();
+    private String filename;
 
     // Constructor
-    public SavedOutfits() {
-        saved = new ArrayList<>();
-    }
+    public SavedOutfits(String username) {
 
-    /**
-     * Adds a recommended outfit (along with its weather and occasion context) to the list.
-     *
-     * @param o outfit to save
-     */
-    public void add(Outfit o) {
-        if (o != null) {
-            saved.add(o);
+        // create the wardrobes directory IF THEY DONT ALREADY EXIST
+        File directory = new File("data/wardrobes");
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
+
+        // update that file path
+        filename = "data/wardrobes/" + username + "_savedOutfits.txt";
+
+        File file = new File(filename);
+
+        if (file.exists() && file.length() > 0) {
+
+            try (FileInputStream fis = new FileInputStream(file);
+                ObjectInputStream ois = new ObjectInputStream(fis)) {
+
+                saved = (HashMap<LocalDate, ArrayList<Outfit>>) ois.readObject();
+
+            }
+            catch (IOException | ClassNotFoundException e) {
+                System.out.println("An error occurred loading the SavedOutfits file");
+                e.printStackTrace();
+            }
+        }
+        else {
+            saved = new HashMap<>();
         }
     }
 
     /**
-     * Checks whether any outfits have been saved yet.
-     *
-     * @return true if no outfits are saved
+     * Adds an outfit to saved
+     * @param Outfit outfit
+     */
+    public void add(LocalDate date, Outfit outfit) {
+
+        saved.putIfAbsent(date, new ArrayList<>());
+        saved.get(date).add(outfit);
+
+        // save the updated list!
+        try{
+            FileOutputStream fos = new FileOutputStream(filename);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+
+            oos.writeObject(saved);
+
+            oos.close();
+        }
+        catch (IOException e){
+            System.out.println("An error occured loading the SavedOutfits file");
+        }
+        
+    }
+    
+    /**
+     * 
+     * @return whether our list of saved outfits is empty
      */
     public boolean isEmpty() {
         return saved.isEmpty();
     }
 
-    /**
-     * Prints each saved outfit with its number, weather conditions, vibe, and activity level.
-     *
-     * @return formatted string of all saved outfits
+    /**    
+     * 
+     * @return a String version of the List of saved outfits
      */
     @Override
     public String toString() {
-        StringBuilder s = new StringBuilder();
-        s.append("Saved Outfits (").append(saved.size()).append("):\n");
 
-        int i = 1;
-        for (Outfit o : saved) {
-            s.append(i++).append(":").append(o.toString()).append("\n\n");
+        StringBuilder sb = new StringBuilder();
+
+        System.out.println("You have " + saved.size() + " saved dates\n");
+
+        for (LocalDate date : saved.keySet()) {
+            sb.append("Date: ").append(date).append("\n");
+            int i = 1;
+
+            for (Outfit o : saved.get(date)) {
+                sb.append("Outfit #").append(i).append(":\n");
+                sb.append(o.toString()).append("\n");
+                i++;
+            }
+
         }
 
-        return s.toString();
+        return sb.toString();
+
     }
+
+
+    /* Code used for testing
+    public static void main(String[] args) {
+
+        // Tests
+
+        String username = "ellie";
+
+        SavedOutfits test = new SavedOutfits(username);
+
+        // file loads?
+        System.out.println("Filename: " + test.filename);
+        System.out.println("Is saved empty? " + test.isEmpty());
+
+        // number of saved outfits
+        System.out.println("Number of saved outfits: " + test.saved.size());
+
+        // print outfits
+        System.out.println("Saved outfits:");
+        System.out.println(test.toString());
+    }
+    */
+
 }
