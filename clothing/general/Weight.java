@@ -1,6 +1,5 @@
 package clothing.general;
 
-
 /**
  * The possible types of weight for each item
  */

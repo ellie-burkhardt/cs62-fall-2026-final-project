@@ -1,5 +1,8 @@
 package clothing.shirts;
 
+/**
+ * The possible types of shirts
+ */
 public enum ShirtType {
     TSHIRT,
     POLO,

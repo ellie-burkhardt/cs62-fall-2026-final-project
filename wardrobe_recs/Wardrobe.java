@@ -28,8 +28,15 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-
-
+/**
+ * Represents a user's wardrobe and manages a collection of clothing items.
+ * 
+ * This class provides functionality to add, remove, retrieve, and count clothing 
+ * items. It also supports saving a wardrobe to a text file and loading a 
+ * previously saved wardrobe for the user.
+ * 
+ * @author Maddie + Ellie
+ */
 public class Wardrobe {
 
     // Instance variable
@@ -151,16 +158,11 @@ public class Wardrobe {
     }
 
     /**
-     * 
+     * checkes whether the HashMap is empty
      * @return whether the closet is empty
      */
     public boolean isEmpty() {
-        if (clothes.isEmpty()) {
-            return true;
-        }
-        else {
-            return false;
-        }
+        return clothes.isEmpty(); 
     }
 
     /**   
@@ -202,8 +204,11 @@ public class Wardrobe {
         return sb.toString();
     }
 
-    // Functionality to help the user store their wardrobe
-
+    /**
+     * Generates the file path associated with a user's saved wardrobe.
+     * @param username
+     * @return Path of the user's file
+     */
     private static Path getUsersFile(String username) {
 
         String name = username.trim();
@@ -226,6 +231,11 @@ public class Wardrobe {
         return Path.of("data", "wardrobes", username.trim() + ".txt");
     }
 
+    /**
+     * Saves the current wardrobe to a text file
+     * @param username
+     * @throws IOException
+     */
     public void saveForUser(String username) throws IOException {
 
         Path file = getUsersFile(username);
@@ -258,6 +268,12 @@ public class Wardrobe {
         Files.writeString(file, sb.toString(), StandardCharsets.UTF_8);
     }
 
+    /**
+     * Loads a user's previously saved wardrobe from a text file.
+     * @param username
+     * @return Wardrobe object for the user
+     * @throws IOException
+     */
     public static Wardrobe loadForUser(String username) throws IOException {
 
         Path file = getUsersFile(username);
@@ -313,7 +329,8 @@ public class Wardrobe {
 
         return wardrobe;
     }
-                
+    
+    // Main for tests
     public static void main(String[] args){
         Outerwear outer1 = new Outerwear(OuterwearType.JACKET, Fabric.DENIM, Weight.LIGHTWEIGHT, Color.BLUE, Vibe.FORMAL, ActivityLevel.MEDIUM); 
         Pants pants1 = new Pants(PantsType.JEANS, Fabric.LINEN, Weight.LIGHTWEIGHT,Color.BROWN, Vibe.FORMAL, ActivityLevel.HIGH);

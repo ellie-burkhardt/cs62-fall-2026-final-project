@@ -1,10 +1,18 @@
 /**
+ * Recommends a complete outfit based on the weather forecast, user's preferred
+ * vibe, and planned activity level. It evaluates clothing in each category, and 
+ * each piece of clothing receives a suitability score based on its weight, 
+ * activity level, vibe, fabric, and the day's weather conditions. The highest-scoring 
+ * item in each category is selected to create an outfit.
+ * 
  * Note that the values for the tempurature range were made using generative AI.
  * ChatGPT was prompted to give a table of appropriate temperature ranges for each
  * clothing type. Then, I wrote SO MANY if-else statements. I am now at the point
  * where I never want to see an if-else statement ever again in my life.
  *
  * -- Ellie
+ * 
+ * @author Ellie
  */
 
 package wardrobe_recs;
@@ -31,7 +39,16 @@ public class Recommender {
     private ArrayList<Clothing> shoeslist;
     private ArrayList<Clothing> sockslist;
 
-    // Selects one best-scoring item per category for the given date and preferences
+    /**
+     * Creates a complete outfit recommendation for a specified date.
+     * 
+     * @param date
+     * @param wl
+     * @param v
+     * @param a
+     * @param w
+     * @return
+     */
     public Outfit makeRecommendation(LocalDate date, WeatherLoader wl, Vibe v, ActivityLevel a, Wardrobe w) {
 
         WeatherData wd = wl.getData(date);
@@ -74,9 +91,7 @@ public class Recommender {
         }
 
         // Save the weather, vibe, and activity level inside the outfit so the user sees why it was picked
-        Outfit returnedOutfit = new Outfit(
-                outerwear, pants, shirt, shoes, socks, wd, v, a
-        );
+        Outfit returnedOutfit = new Outfit(outerwear, pants, shirt, shoes, socks, wd, a);
 
         return returnedOutfit;
     }
@@ -208,7 +223,13 @@ public class Recommender {
         return 0;
     }
 
-    // Scores how well a fabric handles the day's temperature and rain
+    /**
+     * Scores how well a fabric handles the day's temperature and rain
+     * 
+     * @param fabric the fabric of the clothing item
+     * @param weather the weatherData for the given date
+     * @return score of fabric based on weather
+     */
     public static int calculateFabricWeatherScore(Fabric fabric, WeatherData weather) {
 
         int score = 0;
@@ -265,6 +286,13 @@ public class Recommender {
         return score;
     }
 
+    /**
+     * Calculates the weather suitability score for a piece of outerwear
+     * 
+     * @param outerwear
+     * @param weather
+     * @return the combined outerwear type and fabric weather suitability score
+     */
     public static int calculateOuterwearWeatherScore(Outerwear outerwear, WeatherData weather) {
 
         int score = 0;
@@ -333,6 +361,13 @@ public class Recommender {
         return score;
     }
 
+     /**
+     * Calculates the weather suitability score for a pair of pants
+     * 
+     * @param pants
+     * @param weather
+     * @return the combined pants type and fabric weather suitability score
+     */
     public static int calculatePantsWeatherScore(Pants pants, WeatherData weather) {
 
         int score = 0;
@@ -401,6 +436,13 @@ public class Recommender {
         return score;
     }
 
+     /**
+     * Calculates the weather suitability score for a shirt
+     * 
+     * @param shirt
+     * @param weather
+     * @return the combined shirt type and fabric weather suitability score
+     */
     public static int calculateShirtWeatherScore(Shirt shirt, WeatherData weather) {
 
         int score = 0;
@@ -468,6 +510,13 @@ public class Recommender {
         return score;
     }
 
+     /**
+     * Calculates the weather suitability score for a pair of shoes
+     * 
+     * @param outerwear
+     * @param weather
+     * @return the combined shoes type and fabric weather suitability score
+     */
     public static int calculateShoeWeatherScore(Shoes shoes, WeatherData weather) {
 
         int score = 0;
@@ -543,6 +592,13 @@ public class Recommender {
         return score;
     }
 
+     /**
+     * Calculates the weather suitability score for a pair of socks
+     * 
+     * @param socks
+     * @param weather
+     * @returnthe combined socks type and fabric weather suitability score
+     */
     public static int calculateSocksWeatherScore(Socks socks, WeatherData weather) {
 
         int score = 0;

@@ -1,7 +1,6 @@
 package clothing.general;
 
 /**
- * 
  * Possible colors for each item
  */
 public enum Color {

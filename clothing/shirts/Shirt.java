@@ -7,6 +7,13 @@ import clothing.general.Fabric;
 import clothing.general.Vibe;
 import clothing.general.Weight;
 
+/**
+ * Represents a shirt, such as a polo or hoodie. Extends the Clothing 
+ * class and includes an shirt-specific type in addition to general clothing 
+ * characteristics.
+ * 
+ * @author Ellie
+ */
 public class Shirt extends Clothing {
 
     // Instance variables 
@@ -37,6 +44,7 @@ public class Shirt extends Clothing {
         return "Shirt";
     }
 
+    // main method for tests
      public static void main(String[] args){
         Fabric fabric = Fabric.COTTON;
         Vibe vibe = Vibe.FORMAL;

@@ -1,13 +1,13 @@
 /**
- * Users Serializable. Didn't know how to do it. Read a bunch of documentation. 
- * Code is based on link below. 
+ * Stores a user's saved outfits, organized by date
+ * 
+ * I used Serializable. Didn't know how to do it. Read a bunch of documentation. 
+ * Code is HEAVILY based on link below. 
  * 
  *  - https://www.geeksforgeeks.org/java/serializable-interface-in-java/
  *  
- *          - Ellie
- * 
- * 
- * //TOD0: add functionality to store the date
+ * @author Maddie + Ellie
+ *
  */
 
 package wardrobe_recs;
@@ -79,7 +79,7 @@ public class SavedOutfits implements Serializable {
     }
     
     /**
-     * 
+     * Checks whether the collection contains any saved outfits
      * @return whether our list of saved outfits is empty
      */
     public boolean isEmpty() {
@@ -87,7 +87,8 @@ public class SavedOutfits implements Serializable {
     }
 
     /**    
-     * 
+     * Creates a formatted string representation of all saved outfits, organized by 
+     * date
      * @return a String version of the List of saved outfits
      */
     @Override

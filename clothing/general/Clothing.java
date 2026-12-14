@@ -2,10 +2,20 @@ package clothing.general;
 
 import java.io.Serializable; 
 
+/**
+ * This class represents a general piece of clothing. It serves as an abstract 
+ * parent class for specific types of clothing. It stores common attributes 
+ * shared by all clothing items, including fabric, weight, color, vibe, and 
+ * activity level.
+ * 
+ * Subclasses must implement methods to identify the clothing type and subtype. 
+ * 
+ * @author Ellie
+ */
+
 public abstract class Clothing implements Serializable {
     
     // Instance variables 
-    // private ClothingType type;
     private Fabric fabric;
     private Weight weight;
     private Color color;
@@ -24,8 +34,8 @@ public abstract class Clothing implements Serializable {
  
     }
 
+    // abstract methods for clothing sub-types
     public abstract String getType();
-
     public abstract String getSubtype();
 
     /**
@@ -54,7 +64,7 @@ public abstract class Clothing implements Serializable {
 
 
     /**
-     *  Gets activity level
+     * Gets activity level
      * @return activity level of item
      */
     public ActivityLevel getActivityLevel() {
@@ -69,20 +79,44 @@ public abstract class Clothing implements Serializable {
         return vibe;
     }
 
+    /**
+     * Sets the fabric type of the clothing item
+     * @param fabric
+     */
     public void setFabric(Fabric fabric) {
         this.fabric = fabric;
     }
 
+    /**
+     * Sets the weight of the clothing item
+     * @param weight
+     */
     public void setWeight(Weight weight) {
         this.weight = weight;
     }
 
+    /**
+     * Sets the color of the clothing item
+     * @param color
+     */
     public void setColor(Color color) {
         this.color = color;
     }
 
+    /**
+     * Sets the vibe of the clothing item
+     * @param vibe
+     */
     public void setVibe(Vibe vibe) {
         this.vibe = vibe;
+    }
+
+    /**
+     * Sets the activity level of the clothing
+     * @param level
+     */
+    public void setActivityLevel (ActivityLevel level){
+        this.level = level;
     }
 
     @Override
@@ -93,9 +127,4 @@ public abstract class Clothing implements Serializable {
                 + " | Vibe: " + vibe;
     }
 
-    public void setActivityLevel (ActivityLevel level){
-        this.level = level;
-    }
-
-   
 }
