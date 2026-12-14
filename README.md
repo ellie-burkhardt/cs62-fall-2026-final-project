@@ -388,3 +388,4 @@ docs/              Generated JavaDoc
 - The scoring values in the recommendation algorithm were assigned with the help of generative AI (ChatGPT). This is noted in the file header.
 - The `Serializable` code in `SavedOutfits` is based on the GeeksforGeeks and Oracle Java documentation. Both are cited in that file.
 - GeeksforGeeks pages used for username validation and file reading are cited in `Wardrobe`.
+- The terminal commands used to compile and run the project were partially created with the assistance of generative AI (Google Gemini).
