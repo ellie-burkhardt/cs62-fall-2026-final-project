@@ -8,6 +8,7 @@ This project is an interactive tool that allows students to efficiently and accu
 The java docs are included under docs
 
 cs62-fall-2026-final-project/
+
 ├── clothing/                 
 │   ├── general/              
 │   │   ├── Clothing.java        
@@ -147,6 +148,7 @@ Total number of clothing items:
 
 You enter a date, a vibe, and how active you'll be. The program looks up the weather for that date and picks the best-scoring item in each category.
 
+```
 ```
 Choose an option: 8
 
