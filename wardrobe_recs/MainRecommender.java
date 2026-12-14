@@ -31,7 +31,7 @@ public class MainRecommender {
     private static Scanner newScan = new Scanner(System.in);
     private static Recommender recommender = new Recommender();
     private static String currUser;
-    private static SavedOutfits savedOutfits = new SavedOutfits();
+    private static SavedOutfits savedOutfits = new SavedOutfits(currUser);
 
     private static final String WEATHER_PATH = "data/processed/claremont_weather_data.txt";
 
@@ -280,9 +280,9 @@ public class MainRecommender {
                         }
 
                         System.out.println(recommended);
-                        System.out.println("\nWould you like to save this outfit? \n 1: Yes \n 2: No");
-
+                        System.out.println("\nWould you like to save this outfit? \n 1: YES \n 2: NO");
                         System.out.println("------------------------------------------------------------");
+                        System.out.print("Enter a number: ");
                         int saved = newScan.nextInt();
                         System.out.println("------------------------------------------------------------");
 
