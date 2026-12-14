@@ -137,7 +137,7 @@ public class MainRecommender {
 
             // https://stackoverflow.com/questions/28356801/triple-quotes-in-java-like-scala
             System.out.println("""
-
+            ------------------------------------------------------------
             Pick Between:
               0: Exit
               1: Add Outerwear
